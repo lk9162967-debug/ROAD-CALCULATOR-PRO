@@ -1,0 +1,40 @@
+{
+  "name": "road-engineering-pro",
+  "version": "39.0.0",
+  "private": true,
+  "description": "ROAD CALCULATOR PRO v39.0 - Engineering workspace",
+  "scripts": {
+    "build:web": "node build-web.mjs",
+    "build": "npm run build:supabase && npm run build:web",
+    "cap:sync": "cap sync",
+    "android:open": "cap open android",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build:debug": "npm run build:supabase && npm run build:web && cap sync android && node configure-android-admob.mjs && cd android && ./gradlew assembleDebug",
+    "android:prepare:release": "npm run build && cap sync android && node configure-android-admob.mjs",
+    "android:configure:release-signing": "node configure-release-signing.mjs",
+    "android:build:release": "npm run build && npx cap sync android && node configure-android-admob.mjs && node configure-android-version.mjs && node configure-release-signing.mjs && cd android && ./gradlew assembleRelease bundleRelease",
+    "build:supabase": "esbuild supabase-bridge.js --bundle --format=iife --target=es2020 --minify --outfile=supabase.bundle.js",
+    "android:icons": "capacitor-assets generate --android",
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios",
+    "ios:prepare": "npm run build && cap sync ios",
+    "cap:sync:all": "npm run build && cap sync",
+    "ios:build:simulator": "npm run ios:prepare && xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build",
+    "ios:archive": "npm run ios:prepare && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -archivePath build/ios/ROAD-CALCULATOR-PRO.xcarchive archive",
+    "build:supabase:local": "bash build-supabase-local.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.0",
+    "@capacitor/core": "8.5.0",
+    "@capacitor-community/admob": "8.2.0",
+    "@supabase/supabase-js": "2.45.4",
+    "@capacitor/ios": "8.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.0",
+    "esbuild": "0.27.0",
+    "@capacitor/assets": "3.0.5"
+  }
+}
