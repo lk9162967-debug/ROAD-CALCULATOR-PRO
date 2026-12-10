@@ -1,0 +1,5 @@
+node_modules/
+www/
+.netlify/
+.DS_Store
+*.log
