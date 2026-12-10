@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROAD PRO">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="ROAD CALCULATOR PRO - مساعد مهندس الطرق | Developed by Eng Mostafa Dief">
+<meta name="author" content="Eng Mostafa Dief">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<title>ROAD CALCULATOR PRO | Eng Mostafa Dief</title>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" data-page="home"><span class="logo">RE</span><span><b>ROAD CALCULATOR PRO</b><small>مساعد مهندس الطرق المتكامل</small><small class="creator-mark">Developed by <strong>Eng Mostafa Dief</strong></small></span></button>
+  <div class="top-actions"><button id="langBtn" class="ghost">EN</button><button id="accountBtn" class="ghost account-btn" aria-label="الحساب">👤 حساب</button><button id="themeBtn" class="ghost" aria-label="تغيير المظهر">◐</button><button id="installBtn" class="primary" hidden>تثبيت التطبيق</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="profile"><div class="avatar">RE</div><div><b>مساعد مهندس الطرق</b><small>ROAD CALCULATOR PRO</small><small class="profile-creator">By Eng Mostafa Dief</small></div></div>
+  <div class="global-search-wrap">
+  <small class="muted" style="display:block;margin:0 0 6px">اختصار البحث: اضغط / من لوحة المفاتيح</small><label class="sr-only" for="moduleSearch">ابحث في التطبيق</label><input id="moduleSearch" class="module-search" type="search" placeholder="ابحث عن قسم أو حاسبة..." autocomplete="off" aria-label="ابحث عن قسم أو حاسبة"><div id="moduleSearchResults" class="module-search-results" role="listbox" aria-label="نتائج البحث" hidden></div></div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="home">⌂ <span>الرئيسية</span></button>
+    <button class="nav-item" data-page="quantity">▦ <span>حاسبات الكميات</span></button>
+    <button class="nav-item" data-page="quantity">▩ <span>الكميات والإنترلوك</span></button>
+    <button class="nav-item" data-page="tools">⚒ <span>أدوات هندسية إضافية</span></button>
+    <button class="nav-item" data-page="survey">⌖ <span>المساحة الشاملة للطرق</span></button>
+    <button class="nav-item" data-page="equipment">⚙ <span>المعدات والإنتاجية</span></button>
+    <button class="nav-item" data-page="finance">＄ <span>التكاليف والمستخلصات</span></button>
+    <button class="nav-item" data-page="boq">▤ <span>محلل جدول الكميات BOQ</span></button>
+    <button class="nav-item" data-page="tests">🧪 <span>معمل اختبارات الطرق</span></button>
+    <button class="nav-item" data-page="quality">✓ <span>الجودة والسلامة</span></button>
+    <button class="nav-item" data-page="techoffice">▣ <span>Technical Office PRO</span></button>
+    <button class="nav-item" data-page="project">▤ <span>إدارة المشروع</span></button>
+    <button class="nav-item" data-page="fieldpro">📊 <span>مركز مهندس الموقع PRO</span></button>
+    <button class="nav-item" data-page="daily">▣ <span>التقرير اليومي</span></button>
+    <button class="nav-item" data-page="stock">▥ <span>المخزون والصيانة</span></button>
+    <button class="nav-item" data-page="execution">🛠 <span>تنفيذ واستلام البنود</span></button>
+    <button class="nav-item" data-page="hr">☎ <span>دليل شركات HR</span></button>
+    <button class="nav-item" data-page="videos">🎥 <span>فيديوهات شرح الطرق</span></button>
+    <button class="nav-item" data-page="geometry">📐 <span>الهندسة العامة وحديد التسليح</span></button>
+    <button class="nav-item" data-page="executive">📍 <span>موقف التنفيذي</span></button>
+    <button class="nav-item" data-page="library">⌕ <span>المكتبة الهندسية</span></button>
+    <button class="nav-item" data-page="smart">✦ <span>مركز التخطيط الذكي</span></button>
+    <button class="nav-item" data-page="ai">🤖 <span>المساعد الهندسي بالذكاء الاصطناعي</span></button>
+    <button class="nav-item" data-page="azkar">🤲 <span>التقرب إلى الله</span></button>
+    <button class="nav-item" data-page="settings">⚙ <span>الإعدادات والنسخ الاحتياطي</span></button>
+  </nav>
+  <div class="side-note"><span id="networkDot" class="online-dot"></span><span id="networkLabel">جارٍ فحص الاتصال...</span><small>Online + Offline · ROAD CALCULATOR PRO</small></div>
+</aside>
+<main id="main">
+<section class="page active" id="home">
+  <div class="hero"><div><span class="eyebrow">ROAD ENGINEERING WORKSPACE</span><h1>كل أدوات مهندس الطرق في مكان واحد</h1><p class="hero-credit">Created &amp; Developed by <strong>Eng Mostafa Dief</strong></p><p>احسب، خطط، راجع، واستلم أعمال مشروعك من المكتب أو الموقع.</p><div class="hero-actions"><button class="primary" data-go="quantity">ابدأ الحسابات</button><button class="outline-light" data-go="daily">سجل تقرير الموقع</button></div></div><div class="hero-road">ROAD<br>PRO</div></div>
+  <div class="stats">
+    <article class="stat"><span>أدوات وحاسبات</span><strong>20+</strong><small>للكميات والإنتاجية والتكلفة</small></article>
+    <article class="stat"><span>إدارة المشروع</span><strong id="projectCount">0</strong><small>مشروعات محفوظة على جهازك</small></article>
+    <article class="stat"><span>سجل الموقع</span><strong id="reportCount">0</strong><small>تقارير يومية محفوظة</small></article>
+    <article class="stat"><span>اللغة</span><strong>AR / EN</strong><small>واجهة عربية وإنجليزية</small></article>
+  </div>
+  <h2>الوصول السريع</h2>
+  <div class="tiles">
+    <button class="tile blue" data-go="quantity"><i>▦</i><b>حاسبات الكميات</b><small>أسفلت · رش · حجم · حفر وردم</small></button>
+    <button class="tile green" data-go="interlock"><i>▩</i><b>الإنترلوك</b><small>قطع · رمل · أساس · تكلفة</small></button>
+    
+    <button class="tile green" data-go="equipment"><i>⚙</i><b>إنتاجية المعدات</b><small>نقل · فرش · دمك · تشغيل</small></button>
+    <button class="tile purple" data-go="finance"><i>＄</i><b>التكاليف والأرباح</b><small>تحليل التكلفة وصافي الربح</small></button>
+    <button class="tile orange" data-go="quality"><i>✓</i><b>الجودة والسلامة</b><small>قوائم فحص ومتابعة</small></button>
+    <button class="tile teal" data-go="survey"><i>⌖</i><b>المساحة الشاملة للطرق</b><small>رفع · إحداثيات · مساحات · قطاعات · حفر وردم</small></button>
+    <button class="tile slate" data-go="project"><i>▤</i><b>إدارة المشروع</b><small>مهام ونسب إنجاز ومواعيد</small></button>
+    <button class="tile blue" data-go="videos"><i>🎥</i><b>فيديوهات شرح الطرق</b><small>تنفيذ · رصف · أسفلت · اختبارات</small></button>
+    <button class="tile teal" data-go="smart"><i>✦</i><b>مركز التخطيط الذكي</b><small>تخطيط الرصف · أسطول النقل · التكلفة</small></button>
+  </div>
+  <h2>لوحة مؤشرات المشروع</h2>
+  <div class="stats v4-dashboard">
+    <article class="stat"><span>بنود جدول الكميات</span><strong id="dashBoqCount">0</strong><small>بنود محفوظة</small></article>
+    <article class="stat"><span>إجمالي قيمة BOQ</span><strong id="dashBoqValue">0</strong><small>حسب الأسعار المدخلة</small></article>
+    <article class="stat"><span>ساعات تشغيل المعدات</span><strong id="dashMachineHours">0</strong><small>إجمالي الساعات المسجلة</small></article>
+    <article class="stat"><span>استهلاك الوقود</span><strong id="dashFuel">0</strong><small>لتر مسجل</small></article>
+  </div>
+  <p class="notice">تنبيه هندسي: النتائج تقديرية للمساعدة في الحساب. يجب مراجعتها طبقاً لمواصفات العقد والكود المعتمد وتعليمات الاستشاري قبل التنفيذ أو الاعتماد.</p>
+</section>
+
+<section class="page" id="azkar">
+  <div class="page-head"><div><span class="eyebrow">ذكر ودعاء · DAILY REMEMBRANCE</span><h1>التقرب إلى الله</h1><p>أذكار الصباح والمساء وأكثر من 200 دعاء، مع عدّاد يساعدك على المتابعة. الأدعية العامة مميزة عن النصوص المنقولة من القرآن والسنة. يعمل القسم بدون إنترنت.</p></div></div>
+  <div class="azkar-tabs" role="tablist" aria-label="أقسام الأذكار">
+    <button class="azkar-tab active" data-azkar-tab="morning" role="tab" aria-selected="true">🌅 أذكار الصباح</button>
+    <button class="azkar-tab" data-azkar-tab="evening" role="tab" aria-selected="false">🌙 أذكار المساء</button>
+    <button class="azkar-tab" data-azkar-tab="duas" role="tab" aria-selected="false">🤲 أدعية متنوعة</button>
+  </div>
+  <div class="azkar-tools"><input id="azkarSearch" class="search" type="search" placeholder="ابحث داخل الأذكار والأدعية..." aria-label="ابحث داخل الأذكار والأدعية"><button id="azkarReset" class="secondary" type="button">إعادة عدادات القسم</button></div>
+  <div id="azkarIntro" class="notice">ابدأ بما تيسر لك، والأذكار نافلة وليست اختبارًا؛ لا حرج في قراءة بعضها إذا لم تستطع إكمالها.</div>
+  <div id="azkarList" class="azkar-list" aria-live="polite"></div>
+  <p class="notice">تنبيه: هذه مجموعة موسعة من الأذكار والأدعية المأثورة وليست حصرًا لكل دعاء صحيح. راجع المصدر عند وجود اختلاف في اللفظ أو العدد، ولا تُنسب صيغة أو فضيلة إلى النبي ﷺ دون تثبت.</p>
+  <p class="azkar-source">المراجع العامة: القرآن الكريم، صحيح البخاري، صحيح مسلم، سنن أبي داود، جامع الترمذي، وكتاب «حصن المسلم» لسعيد بن وهف القحطاني.</p>
+</section>
+
+<section class="page" id="quantity">
+  <div class="page-head"><div><span class="eyebrow">QUANTITY TAKEOFF</span><h1>حاسبات الكميات</h1><p>أدخل الأبعاد والقيم ثم احسب النتائج مع الوحدات. تشمل الحاسبات الأسفلت والرش والحفر والردم وطبقات الرصف والخرسانة ومتابعة الكميات.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>كمية الأسفلت</h3><div class="fields">
+      <label>الطول (م)<input id="aLen" type="number" min="0" value="1000"></label>
+      <label>العرض (م)<input id="aWid" type="number" min="0" value="7.5"></label>
+      <label>السمك (سم)<input id="aThk" type="number" min="0" value="5"></label>
+      <label>الكثافة (طن/م³)<input id="aDen" type="number" min="0" step=".01" value="2.35"></label>
+      <label>الهالك (%)<input id="aWaste" type="number" min="0" value="3"></label>
+      <label>حمولة الشاحنة (طن) - اختياري<input id="aTruck" type="number" min="0" step="0.1" value="25"></label>
+    </div><button class="primary full" id="asphaltBtn">احسب كمية الأسفلت</button><output id="asphaltResult" class="result">—</output></article>
+    <article class="panel"><h3>كمية MC / RC</h3><div class="fields">
+      <label>المساحة (م²)<input id="sArea" type="number" min="0" value="7500"></label>
+      <label>معدل الرش (لتر/م²)<input id="sRate" type="number" min="0" step=".05" value=".8"></label>
+      <label>هالك (%)<input id="sWaste" type="number" min="0" value="5"></label>
+    </div><button class="primary full" id="sprayBtn">احسب كمية الرش</button><output id="sprayResult" class="result">—</output></article>
+    <article class="panel"><h3>المساحة والحجم</h3><div class="fields">
+      <label>الطول (م)<input id="vLen" type="number" min="0" value="100"></label>
+      <label>العرض (م)<input id="vWid" type="number" min="0" value="8"></label>
+      <label>السمك (م)<input id="vThk" type="number" min="0" step=".01" value=".25"></label>
+    </div><button class="primary full" id="volumeBtn">احسب المساحة والحجم</button><output id="volumeResult" class="result">—</output></article>
+    <article class="panel"><h3>الحفر والردم بطريقة متوسط المساحتين</h3><div class="fields">
+      <label>مساحة القطاع الأول (م²)<input id="eA1" type="number" min="0" value="12"></label>
+      <label>مساحة القطاع الثاني (م²)<input id="eA2" type="number" min="0" value="15"></label>
+      <label>المسافة بين القطاعين (م)<input id="eDist" type="number" min="0" value="20"></label>
+      <label>مساحة القطاع الأوسط (م²) - اختياري لطريقة سيمبسون<input id="eAm" type="number" min="0" step="0.01" placeholder="اتركه فارغاً لتجاهلها"></label>
+    </div><button class="primary full" id="earthBtn">احسب الحجم</button><output id="earthResult" class="result">—</output></article>
+    <article class="panel"><h3>كميات طبقات الرصف (Subbase / Base)</h3><div class="fields">
+      <label>الطول (م)<input id="lLen" type="number" min="0" value="1000"></label>
+      <label>العرض (م)<input id="lWid" type="number" min="0" value="8"></label>
+      <label>السمك بعد الدمك (سم)<input id="lThk" type="number" min="0" value="20"></label>
+      <label>معامل الحجم المفكك / المدموك<input id="lFactor" type="number" min="0.01" step="0.01" value="1.25"></label>
+      <label>الكثافة الجافة المستهدفة (طن/م³)<input id="lDen" type="number" min="0" step="0.01" value="2.1"></label>
+      <label>الهالك (%)<input id="lWaste" type="number" min="0" value="3"></label>
+      <label>حمولة القلاب (طن)<input id="lTruck" type="number" min="0" step="0.1" value="20"></label>
+    </div><button class="primary full" id="layerBtn">احسب كميات الطبقة</button><output id="layerResult" class="result">—</output></article>
+    <article class="panel"><h3>حجم الخرسانة والفرشة</h3><div class="fields">
+      <label>الطول (م)<input id="bLen" type="number" min="0" value="100"></label>
+      <label>العرض (م)<input id="bWid" type="number" min="0" value="0.3"></label>
+      <label>السمك (سم)<input id="bThk" type="number" min="0" value="15"></label>
+      <label>هالك الخرسانة (%)<input id="bWaste" type="number" min="0" value="5"></label>
+    </div><button class="primary full" id="concreteBtn">احسب حجم الخرسانة</button><output id="concreteResult" class="result">—</output></article>
+    <article class="panel"><h3>البردورات</h3><div class="fields">
+      <label>إجمالي الطول (م)<input id="cLen" type="number" min="0" value="500"></label>
+      <label>طول البردورة (م)<input id="cUnit" type="number" min="0.01" step=".01" value=".5"></label>
+      <label>هالك (%)<input id="cWaste" type="number" min="0" value="2"></label>
+    </div><button class="primary full" id="curbBtn">احسب العدد</button><output id="curbResult" class="result">—</output></article>
+    <article class="panel"><h3>دهانات تخطيط الطرق</h3><div class="fields">
+      <label>طول الخط (م)<input id="mLen" type="number" min="0" value="1000"></label>
+      <label>عرض الخط (م)<input id="mWid" type="number" min="0" step=".01" value=".1"></label>
+      <label>معدل الاستهلاك (كجم/م²)<input id="mRate" type="number" min="0" step=".1" value=".5"></label>
+    </div><button class="primary full" id="markBtn">احسب كمية الدهان</button><output id="markResult" class="result">—</output></article>
+  </div>
+  <article class="panel road-boq-panel">
+    <div class="page-head"><div><span class="eyebrow">ROAD BOQ MASTER</span><h2>حاسبة بنود الطرق الشاملة</h2><p>اختَر البند أولاً؛ ستتغير تسميات الخانات حسب طبيعة البند. أدخل الأبعاد من الرسومات المعتمدة، ثم راجع الكمية الصافية والتوريد والهالك والتكلفة.</p></div></div>
+    <div class="fields">
+      <label>بند الأعمال<select id="rqType">
+        <option value="subbase">طبقة تحت الأساس Subbase</option><option value="base">طبقة أساس Base Course</option><option value="asphalt">طبقة أسفلت</option><option value="milling">كشط أسفلت Milling</option><option value="prime">رش MC / Prime Coat</option><option value="tack">رش RC / Tack Coat</option><option value="excavation">حفر تربة</option><option value="backfill">ردم وإحلال</option><option value="concrete">خرسانة عادية / مسلحة</option><option value="concrete_slope">خرسانة تبطين وحماية الميول</option><option value="sidewalk">بلاط أرصفة / بلاطات</option><option value="pipe">مواسير تصريف</option><option value="manhole">غرف تفتيش</option><option value="channel">قنوات تصريف شبه منحرفة</option><option value="curb">بردورات</option><option value="marking">دهانات تخطيط</option><option value="geotextile">جيوتكستايل</option><option value="riprap">دبش / حماية ميول</option><option value="guardrail">حواجز معدنية</option><option value="stud">عيون قطط / عواكس أرضية</option><option value="sign">لوحات وعلامات مرورية</option><option value="fence">سياج طريق</option><option value="joint">فواصل تمدد / انكماش</option>
+      </select></label>
+      <label>الطول (م)<input id="rqLen" type="number" min="0" step="any" value="1000"></label>
+      <label>العرض (م)<input id="rqWid" type="number" min="0" step="any" value="7.5"></label>
+      <label>السمك / العمق (سم)<input id="rqThk" type="number" min="0" step="any" value="20"></label>
+      <label>الكثافة (طن/م³)<input id="rqDensity" type="number" min="0" step="any" value="2.2"></label>
+      <label>معدل الرش (لتر/م²)<input id="rqRate" type="number" min="0" step="any" value="0.8"></label>
+      <label>سعر وحدة البند (جنيه) — اختياري<input id="rqPrice" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+      <label>الهالك / الزيادة (%)<input id="rqWaste" type="number" min="0" step="any" value="3"></label>
+      <label>المسافة / طول الوحدة (م)<input id="rqSpacing" type="number" min="0" step="any" value="0.5"></label>
+      <label>عدد الوحدات / الغرف<input id="rqCount" type="number" min="0" step="1" value="1"></label>
+      <label>عرض القاع للقناة (م)<input id="rqBottom" type="number" min="0" step="any" value="0.6"></label>
+      <label>ميل الجانب أفقي:رأسي<input id="rqSide" type="number" min="0" step="any" value="1"></label>
+      <label>معامل التحويل من مدموك إلى مفكك<input id="rqFactor" type="number" min="0.01" step="0.01" value="1.20"></label>
+    </div>
+    <div class="fields">
+      <label>اسم المشروع<input id="rqProject" type="text" value="مشروع جديد" placeholder="اسم المشروع"></label>
+      <label>من محطة (اختياري)<input id="rqFrom" type="text" placeholder="0+000"></label>
+      <label>إلى محطة (اختياري)<input id="rqTo" type="text" placeholder="1+000"></label>
+      <label>وصف القطاع / الموقع<input id="rqSegment" type="text" placeholder="مثال: الاتجاه القبلي - الحارة اليمنى"></label>
+    </div>
+    <div class="actions"><button class="primary" id="rqCalc">احسب كمية البند</button><button class="secondary" id="rqAddRow">أضف الحصر إلى سجل القطاعات</button><button class="secondary" id="rqReset">إعادة ضبط</button></div>
+    <output id="rqResult" class="result" aria-live="polite">اختر البند وأدخل البيانات ثم اضغط احسب.</output>
+    <article class="panel" style="margin-top:14px">
+      <h3>سجل قطاعات الحصر المحفوظة</h3>
+      <div class="fields"><label>عرض سجل المشروع<select id="rqProjectFilter"><option value="*">كل المشروعات</option></select></label></div><div class="actions"><button class="secondary" id="rqExport">تصدير CSV لبرنامج Excel</button><button class="secondary" id="rqPrint">طباعة تقرير الحصر</button><button class="danger" id="rqClearRows">مسح السجل</button></div>
+      <div class="table-wrap"><table><thead><tr><th>البند</th><th>المشروع</th><th>الموقع / القطاع</th><th>المحطات</th><th>الصافي</th><th>بعد الهالك</th><th>الوحدة</th><th>التكلفة</th><th>إجراء</th></tr></thead><tbody id="rqRows"><tr><td colspan="9">لا توجد قطاعات محفوظة.</td></tr></tbody></table></div>
+      <div id="rqTotals" class="notice">إجماليات كل وحدة تُعرض منفصلة.</div>
+    </article>
+    <div id="rqGuide" class="notice" aria-live="polite">إرشاد: ابدأ باختيار بند العمل. ستظهر هنا طريقة القياس والبيانات التي يجب أخذها من اللوحات أو الموقع.</div>
+    <small class="notice">تنبيه: الحصر تقديري وفق المعادلات الهندسية المبينة؛ تُراجع السماكات والكثافات ومعدلات الرش والهالك والوحدات طبقاً للرسومات والمواصفات ونتائج الاختبارات المعتمدة. لا تُجمع كميات بنود مختلفة الوحدات في إجمالي واحد.</small>
+  </article>
+  <div id="interlock" class="quantity-interlock"></div>
+</section>
+
+<section class="page" id="survey">
+  <div class="page-head"><div><span class="eyebrow">SURVEY & GEOMETRY</span><h1>المساحة الشاملة للطرق</h1><p>مركز موحد للمناسيب والإحداثيات والمنحنيات والمساحات والرفع المساحي والقطاعات العرضية وحساب الحفر والردم.</p></div></div>
+  <h2 class="survey-group-title" id="survey-levels">١. المناسيب والميول الهندسية</h2>
+  <div class="grid two" id="survey-main-calcs">
+    <article class="panel"><h3>حساب الميل الطولي</h3><div class="fields"><label>المنسوب الأول (م)<input id="gZ1" type="number" value="12.5" step=".001"></label><label>المنسوب الثاني (م)<input id="gZ2" type="number" value="14" step=".001"></label><label>المسافة الأفقية (م)<input id="gDist" type="number" value="100" min=".001"></label></div><button class="primary full" id="gradeBtn">احسب الميل</button><output id="gradeResult" class="result">—</output></article>
+    <article class="panel"><h3>الميل العرضي / التعلية</h3><div class="fields"><label>فرق المنسوب (سم)<input id="crossH" type="number" value="15"></label><label>عرض الطريق (م)<input id="crossW" type="number" value="7.5" min=".001"></label></div><button class="primary full" id="crossBtn">احسب الميل العرضي</button><output id="crossResult" class="result">—</output></article>
+    <article class="panel" id="survey-coords"><h3>الإحداثيات والمسافة بين نقطتين</h3><div class="fields"><label>نقطة 1 - X<input id="x1" type="number" value="1000"></label><label>نقطة 1 - Y<input id="y1" type="number" value="2000"></label><label>نقطة 2 - X<input id="x2" type="number" value="1100"></label><label>نقطة 2 - Y<input id="y2" type="number" value="2050"></label></div><button class="primary full" id="coordBtn">احسب المسافة والاتجاه</button><output id="coordResult" class="result">—</output></article>
+    <article class="panel" id="survey-curves"><h3>منحنى أفقي دائري مبسط</h3><div class="fields"><label>نصف القطر R (م)<input id="curveR" type="number" min=".01" value="300"></label><label>زاوية الانحراف Δ (درجة)<input id="curveD" type="number" min=".01" max="179.9" value="30"></label></div><button class="primary full" id="curveBtn">احسب عناصر المنحنى</button><output id="curveResult" class="result">—</output></article>
+  </div>
+  <div class="survey-hub panel">
+    <h2>مركز أعمال مساحة الطرق</h2>
+    <p>تم تجميع أدوات الرفع والحسابات المساحية وحصر القطاعات في مكان واحد، مع تقسيمها إلى مجموعات واضحة.</p>
+    <div class="survey-shortcuts">
+      <a href="#survey-levels">المناسيب والميول</a><a href="#survey-coords">الإحداثيات والتوقيع</a><a href="#survey-curves">المنحنيات</a><a href="#survey-areas">المساحات</a><a href="#survey-sections">القطاعات والحجوم</a><a href="#survey-points">رفع نقاط الطريق</a><a href="#survey-profile">البروفايل الطولي</a><a href="#survey-vertical-curve">المنحنى الرأسي</a>
+    </div>
+  </div>
+  <h2 class="survey-group-title" id="survey-areas">٢. حساب المساحات الهندسية وحدود الأراضي</h2>
+  <article class="panel">
+    <div class="fields">
+      <label>نوع الشكل الهندسي<select id="geoShape">
+        <optgroup label="أشكال مستوية"><option value="rectangle">مستطيل</option><option value="square">مربع</option><option value="triangle">مثلث (قاعدة وارتفاع)</option><option value="triangle3">مثلث (ثلاثة أضلاع)</option><option value="trapezoid">شبه منحرف</option><option value="parallelogram">متوازي أضلاع</option><option value="rhombus">معين</option><option value="circle">دائرة</option><option value="semicircle">نصف دائرة</option><option value="quartercircle">ربع دائرة</option><option value="sector">قطاع دائري</option><option value="ring">حلقة دائرية</option><option value="ellipse">قطع ناقص</option><option value="kite">طائرة ورقية (قطران)</option><option value="triangleSAS">مثلث (ضلعان والزاوية المحصورة)</option><option value="parallelogramAngle">متوازي أضلاع (ضلعان وزاوية)</option><option value="circularSegment">قطعة دائرية</option><option value="annularSector">قطاع حلقي</option><option value="capsule">شكل كبسولة / مضمار</option><option value="polygon3">مضلع منتظم – 3 أضلاع</option><option value="polygon4">مضلع منتظم – 4 أضلاع</option><option value="polygon5">مضلع منتظم – 5 أضلاع</option><option value="polygon6">مضلع منتظم – 6 أضلاع</option><option value="polygon7">مضلع منتظم – 7 أضلاع</option><option value="polygon8">مضلع منتظم – 8 أضلاع</option><option value="polygon9">مضلع منتظم – 9 أضلاع</option><option value="polygon10">مضلع منتظم – 10 أضلاع</option><option value="polygon11">مضلع منتظم – 11 أضلاع</option><option value="polygon12">مضلع منتظم – 12 أضلاع</option><option value="polygon13">مضلع منتظم – 13 أضلاع</option><option value="polygon14">مضلع منتظم – 14 أضلاع</option><option value="polygon15">مضلع منتظم – 15 أضلاع</option><option value="polygon16">مضلع منتظم – 16 أضلاع</option><option value="polygon17">مضلع منتظم – 17 أضلاع</option><option value="polygon18">مضلع منتظم – 18 أضلاع</option><option value="polygon19">مضلع منتظم – 19 أضلاع</option><option value="polygon20">مضلع منتظم – 20 أضلاع</option><option value="polygon21">مضلع منتظم – 21 أضلاع</option><option value="polygon22">مضلع منتظم – 22 أضلاع</option><option value="polygon23">مضلع منتظم – 23 أضلاع</option><option value="polygon24">مضلع منتظم – 24 أضلاع</option><option value="polygon25">مضلع منتظم – 25 أضلاع</option><option value="polygon26">مضلع منتظم – 26 أضلاع</option><option value="polygon27">مضلع منتظم – 27 أضلاع</option><option value="polygon28">مضلع منتظم – 28 أضلاع</option><option value="polygon29">مضلع منتظم – 29 أضلاع</option><option value="polygon30">مضلع منتظم – 30 أضلاع</option><option value="polygon31">مضلع منتظم – 31 أضلاع</option><option value="polygon32">مضلع منتظم – 32 أضلاع</option><option value="polygon33">مضلع منتظم – 33 أضلاع</option><option value="polygon34">مضلع منتظم – 34 أضلاع</option><option value="polygon35">مضلع منتظم – 35 أضلاع</option><option value="polygon36">مضلع منتظم – 36 أضلاع</option><option value="polygon37">مضلع منتظم – 37 أضلاع</option><option value="polygon38">مضلع منتظم – 38 أضلاع</option><option value="polygon39">مضلع منتظم – 39 أضلاع</option><option value="polygon40">مضلع منتظم – 40 أضلاع</option><option value="polygon41">مضلع منتظم – 41 أضلاع</option><option value="polygon42">مضلع منتظم – 42 أضلاع</option><option value="polygon43">مضلع منتظم – 43 أضلاع</option><option value="polygon44">مضلع منتظم – 44 أضلاع</option><option value="polygon45">مضلع منتظم – 45 أضلاع</option><option value="polygon46">مضلع منتظم – 46 أضلاع</option><option value="polygon47">مضلع منتظم – 47 أضلاع</option><option value="polygon48">مضلع منتظم – 48 أضلاع</option><option value="polygon49">مضلع منتظم – 49 أضلاع</option><option value="polygon50">مضلع منتظم – 50 أضلاع</option><option value="polygon51">مضلع منتظم – 51 أضلاع</option><option value="polygon52">مضلع منتظم – 52 أضلاع</option><option value="polygon53">مضلع منتظم – 53 أضلاع</option><option value="polygon54">مضلع منتظم – 54 أضلاع</option><option value="polygon55">مضلع منتظم – 55 أضلاع</option><option value="polygon56">مضلع منتظم – 56 أضلاع</option><option value="polygon57">مضلع منتظم – 57 أضلاع</option><option value="polygon58">مضلع منتظم – 58 أضلاع</option><option value="polygon59">مضلع منتظم – 59 أضلاع</option><option value="polygon60">مضلع منتظم – 60 أضلاع</option><option value="polygon61">مضلع منتظم – 61 أضلاع</option><option value="polygon62">مضلع منتظم – 62 أضلاع</option><option value="polygon63">مضلع منتظم – 63 أضلاع</option><option value="polygon64">مضلع منتظم – 64 أضلاع</option><option value="polygon65">مضلع منتظم – 65 أضلاع</option><option value="polygon66">مضلع منتظم – 66 أضلاع</option><option value="polygon67">مضلع منتظم – 67 أضلاع</option><option value="polygon68">مضلع منتظم – 68 أضلاع</option><option value="polygon69">مضلع منتظم – 69 أضلاع</option><option value="polygon70">مضلع منتظم – 70 أضلاع</option><option value="polygon71">مضلع منتظم – 71 أضلاع</option><option value="polygon72">مضلع منتظم – 72 أضلاع</option><option value="polygon73">مضلع منتظم – 73 أضلاع</option><option value="polygon74">مضلع منتظم – 74 أضلاع</option><option value="polygon75">مضلع منتظم – 75 أضلاع</option><option value="polygon76">مضلع منتظم – 76 أضلاع</option><option value="polygon77">مضلع منتظم – 77 أضلاع</option><option value="polygon78">مضلع منتظم – 78 أضلاع</option><option value="polygon79">مضلع منتظم – 79 أضلاع</option><option value="polygon80">مضلع منتظم – 80 أضلاع</option><option value="polygon81">مضلع منتظم – 81 أضلاع</option><option value="polygon82">مضلع منتظم – 82 أضلاع</option><option value="polygon83">مضلع منتظم – 83 أضلاع</option><option value="polygon84">مضلع منتظم – 84 أضلاع</option><option value="polygon85">مضلع منتظم – 85 أضلاع</option><option value="polygon86">مضلع منتظم – 86 أضلاع</option><option value="polygon87">مضلع منتظم – 87 أضلاع</option><option value="polygon88">مضلع منتظم – 88 أضلاع</option><option value="polygon89">مضلع منتظم – 89 أضلاع</option><option value="polygon90">مضلع منتظم – 90 أضلاع</option><option value="polygon91">مضلع منتظم – 91 أضلاع</option><option value="polygon92">مضلع منتظم – 92 أضلاع</option><option value="polygon93">مضلع منتظم – 93 أضلاع</option><option value="polygon94">مضلع منتظم – 94 أضلاع</option><option value="polygon95">مضلع منتظم – 95 أضلاع</option><option value="polygon96">مضلع منتظم – 96 أضلاع</option><option value="polygon97">مضلع منتظم – 97 أضلاع</option><option value="polygon98">مضلع منتظم – 98 أضلاع</option><option value="polygon99">مضلع منتظم – 99 أضلاع</option><option value="polygon100">مضلع منتظم – 100 أضلاع</option></optgroup>
+        <optgroup label="أشكال مجسمة"><option value="cube">مكعب</option><option value="cuboid">متوازي مستطيلات</option><option value="cylinder">أسطوانة</option><option value="cone">مخروط</option><option value="sphere">كرة</option><option value="prism">منشور قائم (قاعدة × طول)</option></optgroup>
+      </select></label>
+      <label id="geoALabel">الطول (م)<input id="geoA" type="number" min="0" step="any" value="10"></label>
+      <label id="geoBLabel">العرض (م)<input id="geoB" type="number" min="0" step="any" value="5"></label>
+      <label id="geoCLabel" hidden>البعد الثالث (م)<input id="geoC" type="number" min="0" step="any" value="2"></label>
+      <label id="geoAngleLabel" hidden>الزاوية (درجة)<input id="geoAngle" type="number" min="0" max="360" step="any" value="90"></label>
+      <label id="geoCountLabel" hidden>عدد أضلاع المضلع<input id="geoCount" type="number" min="3" max="1000" step="1" value="6"></label>
+    </div>
+    <div class="row between"><small class="muted" id="geoHint">أدخل الطول والعرض بالمتر.</small><button class="secondary" id="geoReset" type="button">إعادة ضبط</button></div>
+    <button class="primary full" id="geoCalc" type="button">احسب المساحة والنتائج</button>
+    <output class="result" id="geoResult" aria-live="polite">أدخل الأبعاد ثم اضغط احسب.</output>
+  </article>
+  <article class="panel" id="surveyPolygonPanel">
+    <h3>حصر مساحة قطعة أرض أو شكل غير منتظم بالإحداثيات</h3>
+    <p class="muted">أدخل إحداثيات النقاط بالترتيب حول حدود الشكل (X وY بالمتر). لا تكرر نقطة البداية في النهاية؛ يغلق البرنامج المضلع تلقائياً.</p>
+    <div class="row between"><b>نقاط حدود الأرض</b><div class="row"><button class="secondary" id="polyAdd" type="button">＋ إضافة نقطة</button><button class="secondary" id="polySample" type="button">مثال تجريبي</button><button class="danger" id="polyClear" type="button">مسح النقاط</button></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>النقطة</th><th>الإحداثي X (م)</th><th>الإحداثي Y (م)</th><th>حذف</th></tr></thead><tbody id="polyPoints"><tr><td>1</td><td><input type="number" step="any" aria-label="X النقطة 1"></td><td><input type="number" step="any" aria-label="Y النقطة 1"></td><td>—</td></tr><tr><td>2</td><td><input type="number" step="any" aria-label="X النقطة 2"></td><td><input type="number" step="any" aria-label="Y النقطة 2"></td><td>—</td></tr><tr><td>3</td><td><input type="number" step="any" aria-label="X النقطة 3"></td><td><input type="number" step="any" aria-label="Y النقطة 3"></td><td>—</td></tr></tbody></table></div>
+    <button class="primary full" id="polyCalc" type="button">احسب المساحة والمحيط</button>
+    <output class="result" id="polyResult" aria-live="polite">أدخل ثلاث نقاط صحيحة على الأقل.</output>
+    <p class="notice">يستخدم الحساب قاعدة الحذاء (Shoelace) للإحداثيات المستوية بوحدة المتر. لا تدخل خطوط طول/عرض جغرافية مباشرة؛ حوّلها أولاً إلى إحداثيات مستوية مناسبة. المضلع يجب ألا يتقاطع مع نفسه.</p>
+  </article>
+
+  <h2 class="survey-group-title" id="survey-sections">٣. حصر القطاعات العرضية والحفر والردم</h2>
+  <article class="panel cross-section-panel">
+    <div class="row between"><div><h3>حصر القطاعات العرضية والحفر والردم</h3><p class="muted">أدخل المحطات ومساحات الحفر والردم لكل قطاع، وسيتم حساب الكميات بين المحطات بطريقة متوسط المساحتين.</p></div><span class="version-tag">V8.0</span></div>
+    <div class="fields">
+      <label>رقم المحطة / Chainage (م)<input id="xsChain" type="number" min="0" step="0.001" placeholder="مثال: 0"></label>
+      <label>مساحة الحفر (م²)<input id="xsCut" type="number" min="0" step="0.001" value="0"></label>
+      <label>مساحة الردم (م²)<input id="xsFill" type="number" min="0" step="0.001" value="0"></label>
+    </div>
+    <div class="fields">
+      <label>انتفاش ناتج الحفر للنقل (%)<input id="xsSwell" type="number" min="0" max="200" step="0.1" value="0"></label>
+      <label>نسبة الانكماش / فاقد ناتج الحفر (%)<input id="xsShrink" type="number" min="0" max="100" step="0.1" value="0"></label>
+    </div>
+    <p class="muted">الانتفاش يحوّل الحفر من حجم طبيعي إلى حجم مفكك تقديري للنقل. الانكماش يقدّر الجزء المتاح من الحفر بعد التحويل إلى ردم مدموك؛ اضبط القيم من نتائج المشروع.</p>
+    <div class="actions"><button class="primary" id="xsAdd">إضافة القطاع</button><button class="secondary" id="xsCalc">حساب الكميات</button><button class="secondary" id="xsImportTemplate">نموذج CSV</button><label class="file-button">استيراد قطاعات CSV<input type="file" id="xsImport" accept=".csv,text/csv"></label><button class="secondary" id="xsExport">تصدير CSV</button><button class="secondary" id="xsPrint">طباعة التقرير / PDF</button><button class="danger" id="xsClear">مسح القطاعات</button></div>
+    <div class="stats boq-summary xs-summary">
+      <article class="stat"><span>إجمالي الحفر الطبيعي</span><strong id="xsCutTotal">0</strong><small>م³ بنك</small></article>
+      <article class="stat"><span>الحفر المفكك للنقل</span><strong id="xsLooseTotal">0</strong><small>م³ Loose</small></article>
+      <article class="stat"><span>إجمالي الردم المدموك</span><strong id="xsFillTotal">0</strong><small>م³</small></article>
+      <article class="stat"><span>الحفر الصالح المكافئ</span><strong id="xsUsableTotal">0</strong><small>م³ مكافئ مدموك</small></article>
+      <article class="stat"><span>الرصيد النهائي المعدل</span><strong id="xsBalanceTotal">0</strong><small>موجب فائض / سالب عجز</small></article>
+    </div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>المحطة (م)</th><th>مساحة الحفر (م²)</th><th>مساحة الردم (م²)</th><th>حفر الفترة التالية (م³)</th><th>ردم الفترة التالية (م³)</th><th>الصافي التراكمي الخام (م³)</th><th>الرصيد المعدل التراكمي (م³)</th><th>حذف</th></tr></thead><tbody id="xsRows"><tr><td colspan="8">أضف قطاعين على الأقل لبدء حساب الحجوم.</td></tr></tbody></table></div>
+    <p class="notice">طريقة الحجوم: متوسط المساحتين (Average End Area). الرصيد المعدل = الحفر الطبيعي × (1 − الانكماش) − الردم المدموك، والانتفاش يستخدم فقط لتقدير حجم النقل المفكك. هذه ليست محاكاة Mass Haul كاملة ولا تحدد مسافات النقل أو مواقع الميزان أو صلاحية المواد. راجع معاملات المشروع وطريقة القياس التعاقدية.</p>
+  </article>
+  <h2 class="survey-group-title" id="survey-points">٤. رفع نقاط الطريق وحساب مساحات القطاعات من المناسيب</h2>
+
+  <div class="page-head"><div><span class="eyebrow">ROAD QUANTITY MASTER PRO · V8.0</span><h1>Road Quantity Master PRO</h1><p>استخراج مساحات الحفر والردم من نقاط القطاع العرضي، ثم حساب الحجوم بين المحطات.</p></div></div>
+  <article class="panel">
+    <h3>إضافة نقطة قطاع عرضي</h3>
+    <p class="muted">أدخل الإزاحة العرضية والمنسوب الطبيعي ومنسوب التصميم. فرق المنسوب = الطبيعي − التصميم؛ الموجب حفر والسالب ردم. أدخل نقاط كل محطة من اليسار إلى اليمين.</p>
+    <div class="fields">
+      <label>المحطة / Chainage (م)<input id="rmChain" type="number" min="0" step="0.001" placeholder="0"></label>
+      <label>الإزاحة العرضية / Offset (م)<input id="rmOffset" type="number" step="0.001" placeholder="-5"></label>
+      <label>منسوب الأرض الطبيعية (م)<input id="rmExisting" type="number" step="0.001" placeholder="12.50"></label>
+      <label>منسوب التصميم (م)<input id="rmDesign" type="number" step="0.001" placeholder="12.20"></label>
+    </div>
+    <div class="actions"><button class="primary" id="rmAddPoint">إضافة النقطة</button><button class="secondary" id="rmTemplate">تنزيل نموذج CSV</button><label class="file-button">استيراد نقاط CSV<input id="rmImport" type="file" accept=".csv,text/csv"></label><button class="secondary" id="rmExport">تصدير الحصر CSV</button><button class="danger" id="rmClear">مسح نقاط الرفع</button></div>
+    <p class="notice">CSV columns: chainage,offset,existing_level,design_level. يجب توفير نقطتين عرضيتين على الأقل لكل محطة، وأن تكون الإزاحات مرتبة. يتم فصل مناطق الحفر والردم عند عبور فرق المنسوب للصفر بخط مستقيم بين النقطتين.</p>
+  </article>
+  <div class="stats boq-summary xs-summary">
+    <article class="stat"><span>عدد المحطات</span><strong id="rmStationCount">0</strong></article>
+    <article class="stat"><span>إجمالي الحفر</span><strong id="rmCutTotal">0</strong><small>م³ بنك</small></article>
+    <article class="stat"><span>إجمالي الردم</span><strong id="rmFillTotal">0</strong><small>م³</small></article>
+    <article class="stat"><span>صافي الحفر − الردم</span><strong id="rmNetTotal">0</strong><small>م³</small></article>
+  </div>
+  <article class="panel"><h3>مساحات القطاعات المحسوبة</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>المحطة</th><th>عدد النقاط</th><th>مساحة الحفر م²</th><th>مساحة الردم م²</th><th>حذف المحطة</th></tr></thead><tbody id="rmRows"><tr><td colspan="5">أضف نقاط القطاع أو استورد ملف CSV.</td></tr></tbody></table></div></article>
+  <article class="panel"><h3>حجوم الحفر والردم بين المحطات</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>من محطة</th><th>إلى محطة</th><th>المسافة م</th><th>حفر م³</th><th>ردم م³</th><th>الصافي م³</th></tr></thead><tbody id="rmVolumeRows"><tr><td colspan="6">يلزم محطتان على الأقل.</td></tr></tbody></table></div><div class="actions"><button class="secondary" id="rmPrint">طباعة التقرير / PDF</button></div></article>
+  <p class="notice">هذه طريقة حساب مساحات هندسية مبسطة من فروق المناسيب بين نقاط متتابعة، ولا تنشئ سطح TIN أو نموذج تضاريس ثلاثي الأبعاد. يجب إدخال نقاط كافية تشمل حدود الطريق والميول الجانبية ونقاط التقاطع، ومراجعة القطاع النموذجي والمواصفات قبل اعتماد الكميات.</p>
+
+  <h2 class="survey-group-title" id="survey-profile">٥. الميزانية الطولية وبروفايل الطريق</h2>
+  <article class="panel" id="roadProfilePanel">
+    <h3>حساب البروفايل الطولي للطريق</h3>
+    <p class="muted">أدخل المحطات ومناسيب الأرض الطبيعية والتصميمية. يحسب البرنامج الميل بين كل محطتين، وفرق الحفر/الردم، ويمكن تصدير جدول البروفايل ورسمه بيانياً.</p>
+    <div class="fields">
+      <label>المحطة / Chainage (م)<input id="rpChain" type="number" min="0" step="0.001" placeholder="0+000"></label>
+      <label>منسوب الأرض الطبيعية (م)<input id="rpExisting" type="number" step="0.001" placeholder="25.350"></label>
+      <label>منسوب التصميم (م)<input id="rpDesign" type="number" step="0.001" placeholder="25.000"></label>
+    </div>
+    <div class="actions"><button class="primary" id="rpAdd">إضافة محطة</button><button class="secondary" id="rpSample">تحميل مثال</button><button class="secondary" id="rpCalc">حساب البروفايل</button><button class="secondary" id="rpExport">تصدير CSV</button><button class="secondary" id="rpPrint">طباعة / PDF</button><button class="danger" id="rpClear">مسح المحطات</button></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>م</th><th>المحطة م</th><th>طبيعي م</th><th>تصميم م</th><th>فرق طبيعي−تصميم م</th><th>حفر / ردم</th><th>ميل التصميم %</th><th>حذف</th></tr></thead><tbody id="rpRows"><tr><td colspan="8">أضف محطتين على الأقل.</td></tr></tbody></table></div>
+    <div class="stats boq-summary xs-summary"><article class="stat"><span>عدد المحطات</span><strong id="rpCount">0</strong></article><article class="stat"><span>أقصى حفر</span><strong id="rpMaxCut">—</strong><small>م</small></article><article class="stat"><span>أقصى ردم</span><strong id="rpMaxFill">—</strong><small>م</small></article><article class="stat"><span>متوسط ميل التصميم</span><strong id="rpAvgGrade">—</strong><small>% مطلق</small></article></div>
+    <div class="table-wrap"><svg id="rpChart" viewBox="0 0 900 300" role="img" aria-label="الرسم البياني للبروفايل الطولي" style="width:100%;min-height:220px;background:var(--bg);border-radius:10px"><text x="450" y="150" text-anchor="middle" fill="currentColor">أضف محطات ثم احسب البروفايل لعرض الرسم</text></svg></div>
+    <output class="result" id="rpResult" aria-live="polite">يلزم إدخال محطتين على الأقل.</output>
+    <p class="notice">الميل يحسب بين مناسيب التصميم لمحطتين متتاليتين. فرق المناسيب الموجب = حفر والسالب = ردم. هذا البروفايل لا يحسب الحجوم؛ حجوم الحفر والردم تُستخرج من القطاعات العرضية أو من نموذج سطح معتمد. راجع المحطات والروبيرات وسماحية المشروع قبل الاعتماد.</p>
+  </article>
+
+  <h2 class="survey-group-title" id="survey-vertical-curve">٦. تصميم المنحنى الرأسي للطريق</h2>
+  <article class="panel" id="verticalCurvePanel">
+    <h3>حساب المنحنى الرأسي المكافئ (Parabolic Vertical Curve)</h3>
+    <p class="muted">أدخل الميل الداخل والخارج بالمئة، وطول المنحنى، ومحطة ومنسوب بداية المنحنى PVC. يحسب المناسيب على مسافات منتظمة ونقطة القمة/القاع إن وقعت داخل المنحنى.</p>
+    <div class="fields">
+      <label>محطة بداية المنحنى PVC (م)<input id="vcPvcCh" type="number" step="any" value="1000"></label>
+      <label>منسوب بداية المنحنى PVC (م)<input id="vcPvcRl" type="number" step="any" value="25"></label>
+      <label>الميل الداخل g1 (%)<input id="vcG1" type="number" step="any" value="2"></label>
+      <label>الميل الخارج g2 (%)<input id="vcG2" type="number" step="any" value="-1"></label>
+      <label>طول المنحنى L (م)<input id="vcLength" type="number" min="0.001" step="any" value="120"></label>
+      <label>فاصل حساب المحطات (م)<input id="vcStep" type="number" min="0.001" step="any" value="20"></label>
+    </div>
+    <div class="actions"><button class="primary" id="vcCalc" type="button">احسب المنحنى الرأسي</button><button class="secondary" id="vcSample" type="button">مثال تدريبي</button><button class="secondary" id="vcExport" type="button">تصدير CSV</button><button class="secondary" id="vcPrint" type="button">طباعة / PDF</button></div>
+    <div class="stats boq-summary xs-summary"><article class="stat"><span>محطة PVI</span><strong id="vcPviCh">—</strong><small>م</small></article><article class="stat"><span>منسوب PVT</span><strong id="vcPvtRl">—</strong><small>م</small></article><article class="stat"><span>نوع المنحنى</span><strong id="vcType">—</strong></article><article class="stat"><span>نقطة القمة / القاع</span><strong id="vcExtreme">—</strong></article></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>المحطة</th><th>المسافة من PVC (م)</th><th>منسوب المنحنى (م)</th><th>الميل اللحظي (%)</th><th>الإزاحة عن المماس (م)</th></tr></thead><tbody id="vcRows"><tr><td colspan="5">أدخل البيانات واضغط احسب.</td></tr></tbody></table></div>
+    <output class="result" id="vcResult" aria-live="polite">يتم حساب المنحنى المكافئ بعد إدخال البيانات.</output>
+    <p class="notice">المعادلة: RL(x) = RL(PVC) + g1·x + [(g2−g1)/(2L)]·x²، حيث الميول عشرية داخل المعادلة. نقطة التطرف عند x = −g1·L/(g2−g1) إذا وقعت داخل طول المنحنى. هذه أداة حساب هندسي مساعدة؛ لا تتحقق تلقائياً من مسافة الرؤية أو السرعات التصميمية أو أطوال المنحنيات الدنيا أو متطلبات الكود. راجع معايير التصميم المعتمدة.</p>
+  </article>
+
+  <h2 class="survey-group-title" id="survey-level-book">٧. دفتر الميزانية المساحية</h2>
+  <article class="panel" id="levelBookPanel">
+    <h3>دفتر ميزانية بطريقة منسوب سطح الميزان (HI)</h3>
+    <p class="muted">أدخل منسوب نقطة البداية وقراءات القامة. عند نقطة التحويل أدخل القراءة الخلفية والقراءة الأمامية في صفين متتاليين أو في صف واحد معاً؛ يحسب البرنامج المنسوب ثم ينشئ سطح ميزان جديداً.</p>
+    <div class="fields">
+      <label>اسم المشروع / الطريق<input id="lbProject" type="text" placeholder="مثال: طريق القاهرة - الإسكندرية"></label>
+      <label>منسوب الروبير BM (م)<input id="lbStartRL" type="number" step="0.001" value="10.000"></label>
+      <label>رقم الروبير / نقطة البداية<input id="lbBM" type="text" value="BM-1"></label>
+      <label>القائم بالرفع<input id="lbSurveyor" type="text" placeholder="اسم المساح"></label>
+    </div>
+    <div class="actions"><button class="secondary" id="lbAdd">＋ إضافة صف</button><button class="secondary" id="lbSample">تحميل مثال</button><button class="primary" id="lbCalc">حساب دفتر الميزانية</button><button class="secondary" id="lbExport">تصدير CSV</button><button class="secondary" id="lbPrint">طباعة / PDF</button><button class="danger" id="lbClear">مسح الدفتر</button></div>
+    <div class="table-wrap"><table class="data-table" id="lbTable"><thead><tr><th>م</th><th>النقطة / المحطة</th><th>خلفية BS</th><th>وسطية IS</th><th>أمامية FS</th><th>HI</th><th>RL</th><th>ملاحظات</th><th>حذف</th></tr></thead><tbody id="lbRows"></tbody></table></div>
+    <output class="result" id="lbResult" aria-live="polite">أدخل منسوب الروبير والقراءات ثم اضغط حساب.</output>
+    <p class="notice">قواعد الإدخال: أول صف يجب أن يحتوي BS. الصف العادي يحتوي قراءة واحدة فقط (IS أو FS). نقطة التحويل يمكن أن تحتوي FS وBS معاً في نفس الصف، ويُحسب RL من HI القديم ثم HI الجديد = RL + BS. التحقق الحسابي: مجموع BS − مجموع FS = آخر RL − أول RL. لا تعتمد النتائج قبل مراجعة دفتر الموقع وإغلاق الميزانية ضمن سماحية المشروع.</p>
+  </article>
+
+</section>
+
+<section class="page" id="equipment">
+  <div class="page-head"><div><span class="eyebrow">PLANT & PRODUCTIVITY</span><h1>المعدات والإنتاجية</h1><p>تقدير الإنتاجية بناءً على سعة المعدة وزمن الدورة وكفاءة التشغيل.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>إنتاجية المعدة / القلاب</h3><div class="fields"><label>سعة المعدة (طن أو م³)<input id="pCap" type="number" min="0" value="20"></label><label>زمن الدورة (دقيقة)<input id="pCycle" type="number" min=".01" value="30"></label><label>كفاءة التشغيل (%)<input id="pEff" type="number" min="0" max="100" value="80"></label><label>ساعات العمل<input id="pHours" type="number" min="0" value="8"></label><label>عدد المعدات<input id="pCount" type="number" min="1" value="1"></label></div><button class="primary full" id="prodBtn">احسب الإنتاجية</button><output id="prodResult" class="result">—</output></article>
+    <article class="panel"><h3>عدد القلابات المطلوبة للفرادة</h3><div class="fields"><label>إنتاجية الفرادة (طن/ساعة)<input id="paverRate" type="number" min=".01" value="120"></label><label>سعة القلاب (طن)<input id="truckCap" type="number" min=".01" value="20"></label><label>زمن دورة القلاب (دقيقة)<input id="truckCycle" type="number" min=".01" value="45"></label><label>كفاءة التشغيل (%)<input id="truckEff" type="number" min="1" max="100" value="85"></label></div><button class="primary full" id="trucksBtn">احسب عدد القلابات</button><output id="trucksResult" class="result">—</output></article>
+  </div>
+  <div class="panel"><h3>ملاحظات تشغيلية</h3><p>راجع مسافة النقل، أزمنة التحميل والتفريغ، حالة الطريق، التوقفات، درجات الحرارة، وتنسيق التوريد. النتائج لا تغني عن قياس الإنتاج الفعلي بالموقع.</p></div>
+</section>
+
+<section class="page" id="finance">
+  <div class="page-head"><div><span class="eyebrow">COST CONTROL</span><h1>التكاليف والمستخلصات</h1><p>تحليل مبسط للتكلفة والربحية ونسبة المستخلص.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>تحليل التكلفة وصافي الربح</h3><div class="fields"><label>قيمة الإيراد<input id="fRevenue" type="number" min="0" value="1000000"></label><label>تكلفة المواد<input id="fMaterials" type="number" min="0" value="450000"></label><label>تكلفة العمالة<input id="fLabor" type="number" min="0" value="120000"></label><label>تكلفة المعدات<input id="fEquip" type="number" min="0" value="180000"></label><label>مصروفات أخرى<input id="fOther" type="number" min="0" value="50000"></label></div><button class="primary full" id="profitBtn">احسب صافي الربح</button><output id="profitResult" class="result">—</output></article>
+    <article class="panel"><h3>حساب المستخلص</h3><div class="fields"><label>قيمة العقد<input id="contractVal" type="number" min="0" value="5000000"></label><label>نسبة الإنجاز (%)<input id="completePct" type="number" min="0" max="100" value="25"></label><label>قيمة المستخلصات السابقة<input id="previousVal" type="number" min="0" value="500000"></label><label>نسبة الخصم / الاستقطاعات (%)<input id="deductPct" type="number" min="0" max="100" value="5"></label></div><button class="primary full" id="claimBtn">احسب قيمة المستخلص</button><output id="claimResult" class="result">—</output></article>
+  </div>
+
+
+
+</section>
+
+
+
+
+<section class="page" id="boq">
+  <div class="page-head"><div><span class="eyebrow">BILL OF QUANTITIES ANALYZER</span><h1>محلل جدول الكميات BOQ</h1><p>استورد جدول الكميات بصيغة CSV، راجع البنود واحسب الإجماليات وصدّر نسخة قابلة للفتح في Excel.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>إضافة بند يدوياً</h3><div class="fields">
+      <label>كود البند<input id="boqCode" placeholder="مثال: 301"></label>
+      <label>وصف البند<input id="boqDesc" placeholder="مثال: توريد وفرش طبقة أساس"></label>
+      <label>الوحدة<input id="boqUnit" placeholder="طن / م³ / م²" value="م³"></label>
+      <label>الكمية<input id="boqQty" type="number" min="0" step="0.001" value="0"></label>
+      <label>سعر الوحدة<input id="boqRate" type="number" min="0" step="0.01" value="0"></label>
+    </div><button class="primary full" id="boqAdd">إضافة البند</button></article>
+    <article class="panel"><h3>استيراد وتصدير BOQ</h3><p>ملف CSV بترتيب الأعمدة: code, description, unit, quantity, rate. يمكن حفظه من Excel بصيغة CSV UTF-8.</p>
+      <div class="actions"><label class="file-button">استيراد ملف CSV<input id="boqImport" type="file" accept=".csv,text/csv"></label><button class="secondary" id="boqTemplate">تنزيل نموذج CSV</button><button class="secondary" id="boqExport">تصدير إلى Excel CSV</button></div>
+      <p class="notice">المبالغ الناتجة = الكمية × سعر الوحدة. راجع العملة والضرائب والاستقطاعات وشروط العقد يدوياً قبل اعتماد أي إجمالي.</p>
+    </article>
+  </div>
+  <article class="panel"><div class="row between"><h3>تحليل البنود</h3><button class="danger" id="boqClear">مسح جميع البنود</button></div>
+    <div class="stats boq-summary"><article class="stat"><span>عدد البنود</span><strong id="boqCount">0</strong></article><article class="stat"><span>إجمالي الكميات</span><strong id="boqQtyTotal">0</strong></article><article class="stat"><span>إجمالي القيمة</span><strong id="boqValueTotal">0</strong></article></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>الكود</th><th>وصف البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>المنفذ فعلياً</th><th>المتبقي</th><th>التقدم</th><th>حذف</th></tr></thead><tbody id="boqRows"><tr><td colspan="10">لا توجد بنود حتى الآن.</td></tr></tbody></table></div>
+  </article>
+  <p class="notice">أداة تحليل وحصر مساعدة. لا تستنتج الأداة وحدها نطاق العمل أو طريقة القياس أو شروط الدفع؛ يجب مطابقة كل بند مع المواصفات وجداول العقد والرسومات المعتمدة.</p>
+</section>
+
+<section class="page" id="tests">
+  <div class="page-head"><div><span class="eyebrow">ROAD MATERIALS LAB · QA/QC</span><h1>معمل اختبارات الطرق</h1><p>اختر الاختبار، أدخل القراءات، وستظهر المعادلات وخطوات الحساب والنتيجة تلقائياً.</p></div></div>
+  <article class="panel">
+    <div class="fields"><label>اختار نوع الاختبار<select id="labTest"><option value="moisture">نسبة الرطوبة للتربة / الركام</option><option value="sieve">التحليل المنخلي المبسط</option><option value="la">اختبار لوس أنجلوس للركام</option><option value="fieldDensity">الكثافة الحقلية ودرجة الدمك</option><option value="sandCone">اختبار الكثافة الحقلية بطريقة Sand Cone (مخروط الرمل)</option><option value="cbr">حساب نسبة CBR</option><option value="concrete">مقاومة ضغط الخرسانة</option><option value="bitumen">نسبة البيتومين بالوزن</option><option value="slump">هبوط الخرسانة الطازجة</option></select></label><label>اسم المشروع<input id="labProject" placeholder="اسم المشروع"></label><label>المحطة / الموقع<input id="labLocation" placeholder="CH 1+200"></label><label>رقم العينة<input id="labSample" placeholder="S-001"></label><label>تاريخ الاختبار<input id="labDate" type="date"></label></div>
+    <div id="labDescription" class="notice">اختر الاختبار لعرض طريقة الحساب.</div>
+    <h3 id="labTitle">مدخلات الاختبار</h3><div id="labFields" class="fields"></div>
+    <div class="actions"><button class="primary" id="labCalculate">احسب نتيجة الاختبار</button><button class="secondary" id="labClear">مسح الخانات</button><button class="secondary" id="labSave" disabled>حفظ النتيجة</button></div>
+    <div id="labFormula" class="notice" hidden></div><div id="labResult" class="result" aria-live="polite">اختر الاختبار وأدخل القراءات ثم اضغط احسب.</div>
+  </article>
+  <article class="panel"><div class="row between"><h3>سجل نتائج المعمل</h3><button class="secondary" id="labExport">تصدير CSV</button></div><div id="labHistory" class="simple-list empty">لا توجد نتائج محفوظة.</div></article>
+  <p class="notice">تنبيه هندسي: هذه حاسبات مساعدة للقراءات المدخلة وليست بديلاً عن إجراء الاختبار طبقاً للمواصفة القياسية المعتمدة. لا تُحدد المطابقة تلقائياً إلا بعد إدخال حدود القبول المعتمدة للمشروع. اختبارات مثل CBR ومارشال لها خطوات تحضير وتصحيح وقراءات متعددة؛ النتائج المبسطة هنا لا تغني عن نموذج المعمل الرسمي.</p>
+</section>
+
+<section class="page" id="quality">
+  <div class="page-head"><div><span class="eyebrow">QA / QC / HSE</span><h1>الجودة والسلامة</h1><p>قوائم فحص قابلة للتأشير ومتابعة نسبة الإنجاز.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><div class="row between"><h3>استلام طبقة الطريق</h3><button class="ghost" id="resetQuality">إعادة ضبط</button></div><div id="qualityChecks" class="check-list"></div><div class="progress"><span id="qualityBar"></span></div><small id="qualityText">0% مكتمل</small></article>
+    <article class="panel"><h3>قائمة السلامة المهنية HSE</h3><div id="hseChecks" class="check-list"></div><div class="progress"><span id="hseBar"></span></div><small id="hseText">0% مكتمل</small></article>
+  </div>
+
+  <div class="grid two">
+    <article class="panel"><h3>سجل اختبارات الجودة QA/QC</h3><div class="fields"><label>نوع الاختبار<input id="qtType" placeholder="Field Density / Core / CBR"></label><label>المحطة / الموقع<input id="qtLocation" placeholder="CH 1+200"></label><label>القيمة المقاسة<input id="qtValue" type="number" step="0.001"></label><label>حد القبول / المرجع<input id="qtSpec" placeholder="حسب مواصفة المشروع"></label><label>الحالة<select id="qtStatus"><option value="pass">مطابق</option><option value="fail">غير مطابق</option><option value="pending">قيد المراجعة</option></select></label><label>التاريخ<input id="qtDate" type="date"></label></div><button class="primary full" id="qtAdd">حفظ نتيجة الاختبار</button><div id="qtList" class="simple-list empty"></div></article>
+    <article class="panel"><h3>تسجيل حالة عدم مطابقة NCR</h3><div class="fields"><label>رقم NCR<input id="ncrNumber" placeholder="NCR-001"></label><label>المحطة / الموقع<input id="ncrLocation" placeholder="موقع الحالة"></label><label class="wide">وصف الحالة<textarea id="ncrDesc" rows="2"></textarea></label><label>الإجراء التصحيحي<textarea id="ncrAction" rows="2"></textarea></label><label>الحالة<select id="ncrStatus"><option value="open">مفتوحة</option><option value="closed">مغلقة</option></select></label></div><button class="primary full" id="ncrAdd">حفظ NCR</button><div id="ncrList" class="simple-list empty"></div></article>
+  </div>
+  <p class="notice">قوائم إرشادية فقط. معايير القبول وتكرار الاختبارات وخطة السلامة تؤخذ من مواصفات العقد والكود المعتمد وخطة المشروع.</p>
+</section>
+
+<section class="page" id="techoffice">
+  <div class="page-head"><div><span class="eyebrow">TECHNICAL OFFICE PRO · V8.0</span><h1>Technical Office PRO</h1><p>تحليل أسعار البنود، وحساب مستخلص مبني على الكميات المنفذة المسجلة في BOQ.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>تحليل سعر بند</h3><div class="fields">
+      <label>اسم / وصف البند<input id="taDesc" placeholder="مثال: تنفيذ طبقة أساس"></label><label>الوحدة<input id="taUnit" value="م³"></label>
+      <label>المواد لكل وحدة<input id="taMaterials" type="number" min="0" step="0.01" value="0"></label><label>العمالة لكل وحدة<input id="taLabor" type="number" min="0" step="0.01" value="0"></label>
+      <label>المعدات لكل وحدة<input id="taEquipment" type="number" min="0" step="0.01" value="0"></label><label>مصروفات مباشرة أخرى لكل وحدة<input id="taOther" type="number" min="0" step="0.01" value="0"></label>
+      <label>مصاريف غير مباشرة وربح (%)<input id="taMarkup" type="number" min="0" max="500" step="0.1" value="10"></label>
+    </div><button class="primary full" id="taCalc">احسب سعر الوحدة</button><output id="taResult" class="result">—</output><button class="secondary full" id="taSave" disabled>حفظ تحليل السعر</button></article>
+    <article class="panel"><h3>مستخلص من كميات BOQ المنفذة</h3><div class="fields"><label>رقم المستخلص<input id="pcNumber" placeholder="IPC-001"></label><label>تاريخ المستخلص<input id="pcDate" type="date"></label><label>استقطاعات (%)<input id="pcDeduction" type="number" min="0" max="100" step="0.1" value="0"></label><label>ضريبة / إضافة (%)<input id="pcTax" type="number" min="0" max="100" step="0.1" value="0"></label></div><p class="muted">يستخدم حقل «المنفذ فعلياً» في جدول BOQ ككمية تراكمية حتى تاريخه. الكمية الحالية = التراكمية − السابق المسجل في مستخلصات هذه الأداة.</p><button class="primary full" id="pcPreview">احتساب المستخلص الحالي</button><output id="pcResult" class="result">—</output><button class="secondary full" id="pcSave" disabled>حفظ المستخلص</button></article>
+  </div>
+  <div class="grid two"><article class="panel"><h3>تحليلات الأسعار المحفوظة</h3><div id="taList" class="simple-list empty">لا توجد تحليلات محفوظة.</div></article><article class="panel"><h3>المستخلصات المحفوظة</h3><div id="pcList" class="simple-list empty">لا توجد مستخلصات محفوظة.</div><button class="secondary" id="pcExport">تصدير سجل المستخلصات CSV</button></article></div>
+  <p class="notice">الحسابات أداة مساعدة وليست نموذج مستخلص تعاقدي نهائي. لا تشمل تلقائياً فروق الأسعار أو الدفعة المقدمة أو ضمان الأعمال أو غرامات التأخير أو حدود الضرائب أو شروط العقد. راجع مستندات العقد واعتمادات الكميات والأسعار.</p>
+</section>
+
+<section class="page" id="project">
+  <div class="page-head"><div><span class="eyebrow">PROJECT CONTROL</span><h1>إدارة المشروع والمهام</h1><p>احفظ بيانات المشروعات وتابع المهام ونسب الإنجاز على هذا الجهاز.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>إضافة مشروع</h3><div class="fields"><label>اسم المشروع<input id="prName" placeholder="مثال: تطوير طريق ..."></label><label>الموقع<input id="prLocation" placeholder="المحافظة / المنطقة"></label><label>المقاول<input id="prContractor" placeholder="اسم المقاول"></label><label>تاريخ البداية<input id="prStart" type="date"></label><label>تاريخ النهاية<input id="prEnd" type="date"></label></div><button class="primary full" id="addProject">حفظ المشروع</button></article>
+    <article class="panel"><h3>إضافة مهمة / تذكير</h3><div class="fields"><label>وصف المهمة<input id="taskName" placeholder="مثال: استلام طبقة الأساس"></label><label>تاريخ الاستحقاق<input id="taskDate" type="date"></label><label>المشروع المرتبط<input id="taskProject" placeholder="اسم المشروع (اختياري)"></label></div><button class="primary full" id="addTask">إضافة المهمة</button><div id="taskList" class="simple-list"></div></article>
+  </div>
+  <article class="panel"><h3>المشروعات المسجلة</h3><div id="projectList" class="simple-list empty">لا توجد مشروعات بعد.</div></article>
+</section>
+
+<section class="page" id="daily">
+  <div class="page-head"><div><span class="eyebrow">SITE DIARY</span><h1>التقرير اليومي للموقع</h1><p>سجل الأعمال والعمالة والمعدات والملاحظات ثم اطبع التقرير أو احفظه.</p></div></div>
+  <article class="panel"><div class="fields">
+    <label>اسم المشروع<input id="dProject" placeholder="اسم المشروع"></label><label>التاريخ<input id="dDate" type="date"></label>
+    <label>حالة الطقس<select id="dWeather"><option>مشمس</option><option>غائم</option><option>ممطر</option><option>عاصف</option></select></label>
+    <label>عدد العمال<input id="dWorkers" type="number" min="0" value="0"></label>
+    <label>عدد المعدات العاملة<input id="dMachines" type="number" min="0" value="0"></label>
+    <label class="wide">الأعمال المنفذة<textarea id="dWork" rows="3" placeholder="وصف الأعمال والكميات المنفذة..."></textarea></label>
+    <label class="wide">المعوقات والملاحظات<textarea id="dNotes" rows="3" placeholder="المعوقات، التوقفات، تعليمات الاستشاري..."></textarea></label>
+  </div><div class="actions"><button class="primary" id="saveReport">حفظ التقرير</button><button class="secondary" id="printReport">طباعة / PDF</button></div></article>
+  <article class="panel"><h3>التقارير المحفوظة</h3><div id="reportList" class="simple-list empty">لا توجد تقارير محفوظة.</div></article>
+</section>
+
+<section class="page" id="stock">
+  <div class="page-head"><div><span class="eyebrow">STORE & MAINTENANCE</span><h1>المخزون وصيانة المعدات</h1><p>سجل الخامات وكميات الوارد والمنصرف وساعات تشغيل المعدات.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>حركة المخزون</h3><div class="fields"><label>اسم الصنف<input id="sItem" placeholder="سن / رمل / بيتومين"></label><label>الكمية<input id="sQty" type="number" min=".01" step=".01" value="1"></label><label>نوع الحركة<select id="sMove"><option value="in">وارد</option><option value="out">منصرف</option></select></label><label>الوحدة<input id="sUnit" placeholder="طن / م³ / لتر" value="طن"></label></div><button class="primary full" id="addStock">تسجيل الحركة</button></article>
+    <article class="panel"><h3>سجل تشغيل وصيانة معدة</h3><div class="fields"><label>اسم المعدة<input id="mMachine" placeholder="قلاب / حفار / هراس"></label><label>ساعات التشغيل<input id="mHours" type="number" min="0" value="8"></label><label>وقود مستهلك (لتر)<input id="mFuel" type="number" min="0" value="0"></label><label>موعد الصيانة القادمة<input id="mService" type="date"></label></div><button class="primary full" id="addMachine">حفظ السجل</button></article>
+  </div>
+  <div class="grid two"><article class="panel"><h3>رصيد المخزون</h3><div id="stockList" class="simple-list empty">لا توجد حركات.</div></article><article class="panel"><h3>سجل المعدات</h3><div id="machineList" class="simple-list empty">لا توجد سجلات.</div></article></div>
+  <article class="panel"><div class="row between"><div><span class="eyebrow">MATERIAL CONTROL PRO</span><h3>متابعة استهلاك الخامات ومقارنة المخطط بالفعلي</h3></div><button class="ghost" id="materialExport">تصدير CSV</button></div><div class="fields"><label>المشروع<input id="matProject" placeholder="اسم المشروع"></label><label>الخامة<input id="matName" placeholder="أسفلت / سن / بيتومين"></label><label>الوحدة<input id="matUnit" value="طن" placeholder="طن / م³ / لتر"></label><label>الكمية المخططة<input id="matPlanned" type="number" min="0" step="0.01" value="0"></label><label>الكمية الفعلية<input id="matActual" type="number" min="0" step="0.01" value="0"></label><label>التاريخ<input id="matDate" type="date"></label></div><button class="primary" id="materialAdd">حفظ متابعة الخامة</button><div id="materialSummary" class="stats" style="margin-top:14px"><article class="stat"><span>إجمالي المخطط</span><strong id="matPlannedTotal">0</strong></article><article class="stat"><span>إجمالي الفعلي</span><strong id="matActualTotal">0</strong></article><article class="stat"><span>الانحراف</span><strong id="matVarianceTotal">0</strong></article></div><div class="table-wrap"><table><thead><tr><th>المشروع</th><th>الخامة</th><th>التاريخ</th><th>المخطط</th><th>الفعلي</th><th>الفرق</th><th>الانحراف %</th><th></th></tr></thead><tbody id="materialRows"><tr><td colspan="8">لا توجد سجلات استهلاك.</td></tr></tbody></table></div><small class="notice">الفرق = الفعلي − المخطط. القيمة الموجبة تعني زيادة الاستهلاك، والسالبة تعني أقل من المخطط. تأكد من توحيد الوحدات ونطاق المقارنة قبل الاعتماد.</small></article>
+</section>
+
+
+<section class="page" id="tools"></section>
+
+
+<section class="page" id="execution"><div class="page-head"><div><span class="eyebrow">METHOD STATEMENTS & INSPECTION</span><h1>تنفيذ واستلام بنود الطرق</h1><p>بطاقات منظمة لخطوات التنفيذ ونقاط الاستلام.</p></div></div><input id="executionSearch" class="search" placeholder="ابحث عن بند..."><div id="executionCards" class="module-grid"></div><p class="notice">مرجع إرشادي؛ المرجع النهائي هو الرسومات والمواصفات و ITP المعتمدة للمشروع.</p></section>
+
+<section class="page" id="videos">
+  <div class="page-head"><div><span class="eyebrow">ROAD ENGINEERING VIDEO LIBRARY</span><h1>فيديوهات شرح الطرق</h1><p>مكتبة تدريبية تضم فيديوهات مباشرة و140 موضوعًا للبحث والتعلم في تنفيذ الطرق والرصف والاختبارات.</p></div></div>
+  <div class="notice">الفيديوهات تُشغّل عبر YouTube وتحتاج اتصالاً بالإنترنت. المحتوى مقدم من ناشريه؛ راجع مواصفات المشروع والكود المعتمد وتعليمات الاستشاري قبل التطبيق.</div>
+  <h2>فيديوهات مباشرة</h2>
+  <div class="grid two">
+    <article class="panel video-card"><h3>شرح طبقات رصف الطرق وطريقة التنفيذ والاختبارات</h3><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/oMZO2pvFTI0" title="شرح طبقات رصف الطرق" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>شرح طبقات الرصف المختلفة وخطوات التنفيذ واختبارات الجودة.</p><a class="primary video-link" href="https://www.youtube.com/watch?v=oMZO2pvFTI0" target="_blank" rel="noopener">فتح الفيديو على YouTube</a></article>
+    <article class="panel video-card"><h3>تنفيذ واستلام طبقة Subbase (الفرمة)</h3><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/uSmiIUnKjas" title="تنفيذ واستلام طبقة Subbase" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p>المواد والمعدات وخطوات التنفيذ وأهم اختبارات الاستلام.</p><a class="primary video-link" href="https://www.youtube.com/watch?v=uSmiIUnKjas" target="_blank" rel="noopener">فتح الفيديو على YouTube</a></article>
+  </div>
+  <div class="row between" style="flex-wrap:wrap;gap:12px"><h2>مكتبة موضوعات الفيديو (140 موضوعًا)</h2><input id="videoSearch" type="search" placeholder="ابحث عن موضوع..." aria-label="ابحث في موضوعات الفيديو" style="max-width:320px"></div>
+<p class="muted">كل بطاقة تفتح نتائج YouTube الخاصة بالموضوع. هذه روابط بحث وليست 120 فيديو مباشرًا تم التحقق من كل رابط فيديو على حدة.</p>
+<div class="module-grid" id="videoTopics">
+<article class="panel video-topic"><span class="eyebrow">موضوع 001</span><h3>مراحل إنشاء الطريق من الصفر</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B1%D8%A7%D8%AD%D9%84+%D8%A5%D9%86%D8%B4%D8%A7%D8%A1+%D8%B7%D8%B1%D9%8A%D9%82+%D9%85%D9%86+%D8%A7%D9%84%D8%B5%D9%81%D8%B1+%D9%85%D9%87%D9%86%D8%AF%D8%B3+%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 002</span><h3>استلام الموقع وتجهيز محاور الطريق</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85+%D9%85%D9%88%D9%82%D8%B9+%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%B7%D8%B1%D9%82+%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%88%D8%B1" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 003</span><h3>إزالة العوائق وطبقة النظافة</h3><a href="https://www.youtube.com/results?search_query=%D8%A5%D8%B2%D8%A7%D9%84%D8%A9+%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D8%A6%D9%82+%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2+%D9%85%D9%88%D9%82%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 004</span><h3>أعمال قطع التربة الصخرية</h3><a href="https://www.youtube.com/results?search_query=%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D8%A9+%D8%A7%D9%84%D8%B5%D8%AE%D8%B1%D9%8A%D8%A9+%D9%81%D9%8A+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 005</span><h3>الحفر في التربة الرملية</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AD%D9%81%D8%B1+%D9%81%D9%8A+%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D8%A9+%D8%A7%D9%84%D8%B1%D9%85%D9%84%D9%8A%D8%A9+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 006</span><h3>الحفر في التربة الطينية</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AD%D9%81%D8%B1+%D9%81%D9%8A+%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D8%A9+%D8%A7%D9%84%D8%B7%D9%8A%D9%86%D9%8A%D8%A9+%D9%88%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9+%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 007</span><h3>نزح المياه الجوفية بالموقع</h3><a href="https://www.youtube.com/results?search_query=%D9%86%D8%B2%D8%AD+%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87+%D8%A7%D9%84%D8%AC%D9%88%D9%81%D9%8A%D8%A9+%D9%81%D9%8A+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 008</span><h3>تدعيم جوانب الحفر</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%AF%D8%B9%D9%8A%D9%85+%D8%AC%D9%88%D8%A7%D9%86%D8%A8+%D8%A7%D9%84%D8%AD%D9%81%D8%B1+safety+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 009</span><h3>نقل نواتج الحفر والتخلص منها</h3><a href="https://www.youtube.com/results?search_query=%D9%86%D9%82%D9%84+%D9%86%D9%88%D8%A7%D8%AA%D8%AC+%D8%A7%D9%84%D8%AD%D9%81%D8%B1+%D9%81%D9%8A+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 010</span><h3>اختبار تصنيف التربة</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%AA%D8%B5%D9%86%D9%8A%D9%81+%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D8%A9+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 011</span><h3>الإحلال بالرمل والزلط</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%A5%D8%AD%D9%84%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D8%B1%D9%85%D9%84+%D9%88%D8%A7%D9%84%D8%B2%D9%84%D8%B7+%D9%81%D9%8A+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 012</span><h3>الإحلال بالسن المكسر</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%A5%D8%AD%D9%84%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D8%B3%D9%86+%D8%A7%D9%84%D9%85%D9%83%D8%B3%D8%B1+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 013</span><h3>فرش طبقات الردم على طبقات</h3><a href="https://www.youtube.com/results?search_query=%D9%81%D8%B1%D8%B4+%D8%A7%D9%84%D8%B1%D8%AF%D9%85+%D8%B9%D9%84%D9%89+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%B3%D9%85%D9%83+%D8%A7%D9%84%D8%AF%D9%85%D9%83" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 014</span><h3>ضبط نسبة الرطوبة للردم</h3><a href="https://www.youtube.com/results?search_query=%D8%B6%D8%A8%D8%B7+%D9%86%D8%B3%D8%A8%D8%A9+%D8%A7%D9%84%D8%B1%D8%B7%D9%88%D8%A8%D8%A9+%D8%A3%D8%AB%D9%86%D8%A7%D8%A1+%D8%AF%D9%85%D9%83+%D8%A7%D9%84%D8%B1%D8%AF%D9%85" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 015</span><h3>دمك التربة بالمعدات</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%AF%D8%A7%D8%AA+%D8%AF%D9%85%D9%83+%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D8%A9+%D9%81%D9%8A+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 016</span><h3>اختبار بروكتور القياسي</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%A8%D8%B1%D9%88%D9%83%D8%AA%D9%88%D8%B1+%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 017</span><h3>اختبار بروكتور المعدل</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%A8%D8%B1%D9%88%D9%83%D8%AA%D9%88%D8%B1+%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%84" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 018</span><h3>اختبار المخروط الرملي عملي</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D9%88%D8%B7+%D8%A7%D9%84%D8%B1%D9%85%D9%84%D9%8A+field+density" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 019</span><h3>اختبار الكثافة النووي</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D9%83%D8%AB%D8%A7%D9%81%D8%A9+%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A+%D9%84%D9%84%D8%AA%D8%B1%D8%A8%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 020</span><h3>اختبار CBR للمواد</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+CBR+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 021</span><h3>تصميم طبقة Subgrade</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D9%88%D8%AA%D8%AC%D9%87%D9%8A%D8%B2+%D8%B7%D8%A8%D9%82%D8%A9+subgrade" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 022</span><h3>استلام طبقة Subgrade</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85+%D8%B7%D8%A8%D9%82%D8%A9+subgrade+checklist" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 023</span><h3>تنفيذ طبقة Subbase</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%B7%D8%A8%D9%82%D8%A9+subbase+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 024</span><h3>اختبارات طبقة Subbase</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85+subbase" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 025</span><h3>تنفيذ طبقة Base Course</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%B7%D8%A8%D9%82%D8%A9+base+course+%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 026</span><h3>تدرج الركام لطبقات الأساس</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%AD%D9%84%D9%8A%D9%84+%D9%85%D9%86%D8%AE%D9%84%D9%8A+%D8%AA%D8%AF%D8%B1%D8%AC+%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D9%85+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 027</span><h3>اختبار لوس أنجلوس للركام</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+Los+Angeles+abrasion+aggregate" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 028</span><h3>اختبار المكافئ الرملي</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%81%D8%A6+%D8%A7%D9%84%D8%B1%D9%85%D9%84%D9%8A+sand+equivalent" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 029</span><h3>اختبار حدود أتربرج</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%AD%D8%AF%D9%88%D8%AF+%D8%A7%D8%AA%D8%B1%D8%A8%D8%B1%D8%AC+%D9%84%D9%84%D8%AA%D8%B1%D8%A8%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 030</span><h3>اختبار كثافة الحبيبات النوعية</h3><a href="https://www.youtube.com/results?search_query=specific+gravity+aggregate+test+%D8%B4%D8%B1%D8%AD" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 031</span><h3>مصادر البيتومين وأنواعه</h3><a href="https://www.youtube.com/results?search_query=%D8%A3%D9%86%D9%88%D8%A7%D8%B9+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D9%88%D9%85%D9%8A%D9%86+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85+%D9%81%D9%8A+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 032</span><h3>اختبار اختراق البيتومين</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+penetration+%D9%84%D9%84%D8%A8%D9%8A%D8%AA%D9%88%D9%85%D9%8A%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 033</span><h3>اختبار اللزوجة للبيتومين</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D9%84%D8%B2%D9%88%D8%AC%D8%A9+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D9%88%D9%85%D9%8A%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 034</span><h3>اختبار نقطة الليونة</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+softening+point+%D9%84%D9%84%D8%A8%D9%8A%D8%AA%D9%88%D9%85%D9%8A%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 035</span><h3>اختبار نقطة الوميض</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+flash+point+bitumen" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 036</span><h3>اختبار فقد التسخين TFOT</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+TFOT+%D9%84%D9%84%D8%A8%D9%8A%D8%AA%D9%88%D9%85%D9%8A%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 037</span><h3>تصميم الخلطة الأسفلتية مارشال</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A7%D9%84%D8%AE%D9%84%D8%B7%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A%D8%A9+%D8%A8%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D9%85%D8%A7%D8%B1%D8%B4%D8%A7%D9%84" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 038</span><h3>تحضير عينات مارشال</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1+%D8%B9%D9%8A%D9%86%D8%A7%D8%AA+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D9%85%D8%A7%D8%B1%D8%B4%D8%A7%D9%84" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 039</span><h3>اختبار ثبات وانسياب مارشال</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+stability+flow+%D9%85%D8%A7%D8%B1%D8%B4%D8%A7%D9%84" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 040</span><h3>حساب نسبة البيتومين المثلى</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+optimum+bitumen+content" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 041</span><h3>تشغيل محطة الخلط الأسفلتية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B4%D8%BA%D9%8A%D9%84+%D9%85%D8%AD%D8%B7%D8%A9+asphalt+mixing+plant" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 042</span><h3>معايرة محطة الأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%A7%D9%8A%D8%B1%D8%A9+%D9%85%D8%AD%D8%B7%D8%A9+%D8%A7%D9%84%D8%AE%D9%84%D8%B7+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 043</span><h3>نقل الخلطة الأسفلتية</h3><a href="https://www.youtube.com/results?search_query=%D9%86%D9%82%D9%84+%D8%A7%D9%84%D8%AE%D9%84%D8%B7%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A%D8%A9+%D9%88%D8%AF%D8%B1%D8%AC%D8%A9+%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 044</span><h3>اختبار درجة حرارة الأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D9%82%D9%8A%D8%A7%D8%B3+%D8%AF%D8%B1%D8%AC%D8%A9+%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%AE%D9%84%D8%B7%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 045</span><h3>رش طبقة التشريب Prime Coat</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+prime+coat+%D8%B7%D8%A8%D9%82%D8%A9+%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%A8" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 046</span><h3>رش طبقة اللصق Tack Coat</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+tack+coat+%D8%B7%D8%A8%D9%82%D8%A9+%D8%A7%D9%84%D9%84%D8%B5%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 047</span><h3>فرش الأسفلت بالفينيشر</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+asphalt+paver+%D9%81%D8%B1%D8%B4+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 048</span><h3>ضبط سمك طبقة الأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%B6%D8%A8%D8%B7+%D8%B3%D9%85%D9%83+%D8%B7%D8%A8%D9%82%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A3%D8%AB%D9%86%D8%A7%D8%A1+%D8%A7%D9%84%D9%81%D8%B1%D8%B4" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 049</span><h3>دمك الأسفلت بالهراسات</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B1%D8%A7%D8%AD%D9%84+%D8%AF%D9%85%D9%83+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A8%D8%A7%D9%84%D9%87%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 050</span><h3>أنماط الدمك ودرجات الحرارة</h3><a href="https://www.youtube.com/results?search_query=rolling+pattern+asphalt+compaction" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 051</span><h3>تنفيذ الوصلات الطولية للأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D9%88%D8%B5%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D9%88%D9%84%D9%8A%D8%A9+longitudinal+joints+asphalt" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 052</span><h3>تنفيذ الوصلات العرضية للأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D9%88%D8%B5%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%D9%8A%D8%A9+transverse+joints+asphalt" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 053</span><h3>أخذ عينات كور الأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC+%D8%B9%D9%8A%D9%86%D8%A7%D8%AA+core+asphalt" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 054</span><h3>قياس سمك طبقات الأسفلت بالكور</h3><a href="https://www.youtube.com/results?search_query=%D9%82%D9%8A%D8%A7%D8%B3+%D8%B3%D9%85%D9%83+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A8%D8%B9%D9%8A%D9%86%D8%A7%D8%AA+%D8%A7%D9%84%D9%83%D9%88%D8%B1" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 055</span><h3>اختبار الكثافة النسبية للأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D9%83%D8%AB%D8%A7%D9%81%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+bulk+specific+gravity" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 056</span><h3>اختبار النفاذية للأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D9%86%D9%81%D8%A7%D8%B0%D9%8A%D8%A9+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 057</span><h3>معالجة انفصال مكونات الخلطة</h3><a href="https://www.youtube.com/results?search_query=segregation+asphalt+%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8+%D9%88%D8%B9%D9%84%D8%A7%D8%AC" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 058</span><h3>عيوب التموج في الأسفلت</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%85%D9%88%D8%AC%D8%A7%D8%AA+%D8%B3%D8%B7%D8%AD+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8+%D9%88%D8%B9%D9%84%D8%A7%D8%AC" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 059</span><h3>التخدد في الطرق الأسفلتية</h3><a href="https://www.youtube.com/results?search_query=rutting+asphalt+pavement+%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 060</span><h3>التشققات الشبكية والطولية</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%86%D9%88%D8%A7%D8%B9+%D8%AA%D8%B4%D9%82%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A+%D9%88%D8%B9%D9%84%D8%A7%D8%AC%D9%87%D8%A7" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 061</span><h3>تصميم الرصف المرن</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D8%A7%D9%84%D9%85%D8%B1%D9%86+flexible+pavement" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 062</span><h3>تصميم الرصف الصلب</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A+rigid+pavement" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 063</span><h3>حساب سمك طبقات الرصف</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D8%B3%D9%85%D9%83+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 064</span><h3>معاملات طبقات الرصف</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D8%A7%D9%84%D9%85%D8%B1%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 065</span><h3>تحليل المرور ESAL</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+ESAL+traffic+pavement+design" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 066</span><h3>تصميم الخلطات الباردة</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D9%88%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%AE%D9%84%D8%B7%D8%A7%D8%AA+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA%D9%8A%D8%A9+%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%AF%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 067</span><h3>إعادة تدوير الأسفلت RAP</h3><a href="https://www.youtube.com/results?search_query=%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9+%D8%AA%D8%AF%D9%88%D9%8A%D8%B1+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+RAP" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 068</span><h3>إعادة تأهيل الطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%82+%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9+%D8%AA%D8%A3%D9%87%D9%8A%D9%84+%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 069</span><h3>القشط وإعادة الرصف</h3><a href="https://www.youtube.com/results?search_query=%D9%82%D8%B4%D8%B7+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+milling+%D9%88%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%B1%D8%B5%D9%81" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 070</span><h3>حقن ومعالجة الشروخ</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9+%D8%B4%D8%B1%D9%88%D8%AE+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D9%88%D8%AD%D9%82%D9%86%D9%87%D8%A7" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 071</span><h3>رفع مساحي باستخدام Total Station</h3><a href="https://www.youtube.com/results?search_query=%D8%B1%D9%81%D8%B9+%D9%85%D8%B3%D8%A7%D8%AD%D9%8A+total+station+%D9%84%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 072</span><h3>ضبط جهاز الميزان</h3><a href="https://www.youtube.com/results?search_query=%D8%B6%D8%A8%D8%B7+%D8%AC%D9%87%D8%A7%D8%B2+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D9%8A+leveling" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 073</span><h3>الميزانية الطولية للطريق</h3><a href="https://www.youtube.com/results?search_query=%D8%B9%D9%85%D9%84+%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9+%D8%B7%D9%88%D9%84%D9%8A%D8%A9+%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%B7%D8%B1%D9%8A%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 074</span><h3>الميزانية العرضية للطريق</h3><a href="https://www.youtube.com/results?search_query=%D8%B9%D9%85%D9%84+%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA+%D8%B9%D8%B1%D8%B6%D9%8A%D8%A9+%D9%85%D8%B3%D8%A7%D8%AD%D9%8A%D8%A9+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 075</span><h3>حساب مناسيب خط المشروع</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D9%85%D9%86%D8%A7%D8%B3%D9%8A%D8%A8+%D8%AE%D8%B7+%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9+profile+road" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 076</span><h3>توقيع محور الطريق</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%88%D9%82%D9%8A%D8%B9+%D9%85%D8%AD%D9%88%D8%B1+%D8%B7%D8%B1%D9%8A%D9%82+%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85+total+station" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 077</span><h3>توقيع المنحنيات الأفقية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%88%D9%82%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D9%86%D8%AD%D9%86%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%81%D9%82%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 078</span><h3>حساب الكيرف الأفقي</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+horizontal+curve+road" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 079</span><h3>المنحنيات الرأسية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B5%D9%85%D9%8A%D9%85+vertical+curves+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 080</span><h3>حساب الميل الطولي</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D8%A7%D9%84%D9%85%D9%8A%D9%84+%D8%A7%D9%84%D8%B7%D9%88%D9%84%D9%8A+%D9%84%D9%84%D8%B7%D8%B1%D9%8A%D9%82+longitudinal+slope" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 081</span><h3>تصميم Super Elevation</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+superelevation+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 082</span><h3>حساب widening للطريق</h3><a href="https://www.youtube.com/results?search_query=road+widening+%D8%AD%D8%B3%D8%A7%D8%A8+%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9%D8%A9+%D8%A8%D8%A7%D9%84%D9%85%D9%86%D8%AD%D9%86%D9%8A%D8%A7%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 083</span><h3>تصميم مسافة الرؤية</h3><a href="https://www.youtube.com/results?search_query=stopping+sight+distance+%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 084</span><h3>تصميم القطاع العرضي النموذجي</h3><a href="https://www.youtube.com/results?search_query=typical+cross+section+road+design" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 085</span><h3>تصميم قطاعات Civil 3D</h3><a href="https://www.youtube.com/results?search_query=Civil+3D+road+corridor+assembly" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 086</span><h3>إنشاء Corridor في Civil 3D</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A5%D9%86%D8%B4%D8%A7%D8%A1+corridor+%D9%81%D9%8A+civil+3d" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 087</span><h3>حساب الحفر والردم في Civil 3D</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+cut+fill+volumes+civil+3d" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 088</span><h3>إنشاء Surface من النقاط</h3><a href="https://www.youtube.com/results?search_query=Civil+3D+surface+from+points+%D8%B4%D8%B1%D8%AD" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 089</span><h3>رسم البروفايل الطولي</h3><a href="https://www.youtube.com/results?search_query=Civil+3D+profile+view+road" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 090</span><h3>إعداد اللوحات التنفيذية للطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF+%D9%84%D9%88%D8%AD%D8%A7%D8%AA+%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9+shop+drawings+%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 091</span><h3>حصر كميات الحفر والردم</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B5%D8%B1+%D9%83%D9%85%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%81%D8%B1+%D9%88%D8%A7%D9%84%D8%B1%D8%AF%D9%85+%D9%84%D9%84%D8%B7%D8%B1%D9%82+excel" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 092</span><h3>حصر كميات طبقات الرصف</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B5%D8%B1+%D9%83%D9%85%D9%8A%D8%A7%D8%AA+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 093</span><h3>حساب كميات الأسفلت بالطن</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D9%83%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A8%D8%A7%D9%84%D8%B7%D9%86" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 094</span><h3>حساب إنتاجية الفينيشر</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%D9%8A%D8%A9+asphalt+paver" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 095</span><h3>حساب إنتاجية معدات الحفر</h3><a href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D8%A7%D8%A8+%D8%A7%D9%86%D8%AA%D8%A7%D8%AC%D9%8A%D8%A9+%D9%85%D8%B9%D8%AF%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D9%81%D8%B1+%D9%88%D8%A7%D9%84%D8%B1%D8%AF%D9%85" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 096</span><h3>إعداد المستخلصات لمشاريع الطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF+%D9%85%D8%B3%D8%AA%D8%AE%D9%84%D8%B5+%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA+%D8%B7%D8%B1%D9%82+%D8%B4%D8%B1%D8%AD" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 097</span><h3>تحليل أسعار بنود الطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%AD%D9%84%D9%8A%D9%84+%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1+%D8%A8%D9%86%D9%88%D8%AF+%D8%A7%D9%84%D8%B7%D8%B1%D9%82+%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 098</span><h3>إعداد مقايسة أعمال الطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF+%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9+%D8%A7%D8%B9%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 099</span><h3>قراءة جدول الكميات BOQ</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D9%82%D8%B1%D8%A7%D8%A1%D8%A9+BOQ+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 100</span><h3>إعداد البرنامج الزمني Primavera</h3><a href="https://www.youtube.com/results?search_query=Primavera+P6+%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%B7%D8%B1%D9%82+schedule" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 101</span><h3>إدارة الجودة QA QC للطرق</h3><a href="https://www.youtube.com/results?search_query=QA+QC+road+construction+%D8%B4%D8%B1%D8%AD" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 102</span><h3>إعداد ITP لأعمال الطرق</h3><a href="https://www.youtube.com/results?search_query=ITP+inspection+test+plan+road+works" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 103</span><h3>إعداد Method Statement للأسفلت</h3><a href="https://www.youtube.com/results?search_query=method+statement+asphalt+paving" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 104</span><h3>طلبات فحص الأعمال WIR</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+WIR+MIR+%D9%81%D9%8A+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 105</span><h3>تقارير عدم المطابقة NCR</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+NCR+%D9%81%D9%8A+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 106</span><h3>استلام طبقات الرصف</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85+%D8%B7%D8%A8%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B5%D9%81+checklist" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 107</span><h3>اختبارات قبول الأسفلت بالموقع</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D9%82%D8%A8%D9%88%D9%84+%D8%A7%D9%84%D8%A7%D8%B3%D9%81%D9%84%D8%AA+%D8%A8%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 108</span><h3>خطة أخذ العينات والاختبارات</h3><a href="https://www.youtube.com/results?search_query=sampling+testing+plan+road+construction" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 109</span><h3>معايرة أجهزة المعمل</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%A7%D9%8A%D8%B1%D8%A9+%D8%A7%D8%AC%D9%87%D8%B2%D8%A9+%D9%85%D8%B9%D9%85%D9%84+%D9%85%D9%88%D8%A7%D8%AF+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 110</span><h3>توثيق نتائج الاختبارات</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%88%D8%AB%D9%8A%D9%82+%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 111</span><h3>تنفيذ البلدورات الخرسانية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 112</span><h3>تنفيذ الإنترلوك</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B1%D9%84%D9%88%D9%83+%D9%84%D9%84%D8%A3%D8%B1%D8%B5%D9%81%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 113</span><h3>تنفيذ الأرصفة الخرسانية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%A3%D8%B1%D8%B5%D9%81%D8%A9+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 114</span><h3>تنفيذ بلاط الأرصفة</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A8%D9%84%D8%A7%D8%B7+%D8%A7%D9%84%D8%A3%D8%B1%D8%B5%D9%81%D8%A9+%D9%88%D8%B6%D8%A8%D8%B7+%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D9%8A%D8%A8" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 115</span><h3>شبكات صرف مياه الأمطار</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%B4%D8%A8%D9%83%D8%A7%D8%AA+%D8%B5%D8%B1%D9%81+%D9%85%D9%8A%D8%A7%D9%87+%D8%A7%D9%84%D8%A7%D9%85%D8%B7%D8%A7%D8%B1+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 116</span><h3>تركيب مواسير الصرف</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D9%83%D9%8A%D8%A8+%D9%85%D9%88%D8%A7%D8%B3%D9%8A%D8%B1+%D8%A7%D9%84%D8%B5%D8%B1%D9%81+%D9%88%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D9%87%D8%A7" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 117</span><h3>تنفيذ غرف التفتيش</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%BA%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%AA%D9%8A%D8%B4+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 118</span><h3>تنفيذ العبارات الصندوقية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%B5%D9%86%D8%AF%D9%88%D9%82%D9%8A%D8%A9+box+culvert" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 119</span><h3>تنفيذ العبارات الأنبوبية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%A7%D9%86%D8%A8%D9%88%D8%A8%D9%8A%D8%A9+pipe+culvert" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 120</span><h3>عزل المنشآت والعبارات</h3><a href="https://www.youtube.com/results?search_query=%D8%B9%D8%B2%D9%84+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 121</span><h3>تنفيذ الخوازيق للكبارى</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%AE%D9%88%D8%A7%D8%B2%D9%8A%D9%82+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A+%D8%B4%D8%B1%D8%AD" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 122</span><h3>اختبار تحميل الخوازيق</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D8%AA%D8%AD%D9%85%D9%8A%D9%84+%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%B2%D9%8A%D9%82+pile+load+test" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 123</span><h3>تنفيذ القواعد والكراسي</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D9%82%D9%88%D8%A7%D8%B9%D8%AF+%D9%88%D9%83%D8%B1%D8%A7%D8%B3%D9%8A+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 124</span><h3>شدات وصب كمرات الكباري</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%AF%D8%A7%D8%AA+%D9%88%D8%B5%D8%A8+%D9%83%D9%85%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 125</span><h3>تركيب الكمرات سابقة الإجهاد</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D9%83%D9%8A%D8%A8+%D9%83%D9%85%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A+%D8%B3%D8%A7%D8%A8%D9%82%D8%A9+%D8%A7%D9%84%D8%A7%D8%AC%D9%87%D8%A7%D8%AF" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 126</span><h3>تنفيذ فواصل التمدد</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D9%81%D9%88%D8%A7%D8%B5%D9%84+%D8%A7%D9%84%D8%AA%D9%85%D8%AF%D8%AF+%D8%A8%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 127</span><h3>تنفيذ محامل الكباري Bearings</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%B1%D9%83%D9%8A%D8%A8+bearings+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 128</span><h3>اختبارات الخرسانة بالموقع</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9+%D8%A8%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+slump+cube" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 129</span><h3>اختبار مطرقة شميدت</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1+%D9%85%D8%B7%D8%B1%D9%82%D8%A9+%D8%B4%D9%85%D9%8A%D8%AF%D8%AA" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 130</span><h3>اختبار الموجات فوق الصوتية للخرسانة</h3><a href="https://www.youtube.com/results?search_query=ultrasonic+pulse+velocity+concrete+test" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 131</span><h3>معدات الجريدر وتسوية الطرق</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+grader+road+construction" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 132</span><h3>معدات الفينيشر ومكوناته</h3><a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D8%AC%D8%B2%D8%A7%D8%A1+asphalt+finisher" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 133</span><h3>الهراسات الاهتزازية والحديدية</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%86%D9%88%D8%A7%D8%B9+%D8%A7%D9%84%D9%87%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA+%D9%81%D9%8A+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 134</span><h3>اللودر والقلابات بالموقع</h3><a href="https://www.youtube.com/results?search_query=%D9%85%D8%B9%D8%AF%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%88%D8%AF%D8%B1+%D9%88%D8%A7%D9%84%D9%82%D9%84%D8%A7%D8%A8%D8%A7%D8%AA+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 135</span><h3>صيانة معدات الطرق اليومية</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%D8%A9+%D9%84%D9%85%D8%B9%D8%AF%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 136</span><h3>السلامة في أعمال الحفر</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9+%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D8%A9+%D9%81%D9%8A+%D8%A7%D8%B9%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D8%AD%D9%81%D8%B1" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 137</span><h3>خطة التحويلات المرورية المؤقتة</h3><a href="https://www.youtube.com/results?search_query=temporary+traffic+management+road+works" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 138</span><h3>تأمين منطقة العمل</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D8%A3%D9%85%D9%8A%D9%86+%D9%85%D9%88%D8%A7%D9%82%D8%B9+%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D9%81%D9%8A+%D8%A7%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 139</span><h3>اللوحات والعلامات الأرضية</h3><a href="https://www.youtube.com/results?search_query=%D8%AA%D9%86%D9%81%D9%8A%D8%B0+%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7+%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A7%D8%AA+%D8%A7%D9%84%D8%A7%D8%B1%D8%B6%D9%8A%D8%A9+%D9%84%D9%84%D8%B7%D8%B1%D9%82" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+<article class="panel video-topic"><span class="eyebrow">موضوع 140</span><h3>استلام الأعمال النهائية للطريق</h3><a href="https://www.youtube.com/results?search_query=%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85+%D9%86%D9%87%D8%A7%D8%A6%D9%8A+%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D8%B7%D8%B1%D9%8A%D9%82+checklist" target="_blank" rel="noopener">شاهد نتائج الفيديوهات على YouTube ↗</a></article>
+</div><script>
+(()=>{const input=document.getElementById("videoSearch"),cards=[...document.querySelectorAll("#videoTopics .video-topic")];if(input)input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase();cards.forEach(c=>c.hidden=!c.textContent.toLocaleLowerCase().includes(q));});})();
+</script>
+</section>
+<section class="page" id="hr"><div class="page-head"><div><span class="eyebrow">CAREER DIRECTORY</span><h1>دليل شركات HR والتواصل</h1><p>احفظ أرقام الشركات ومسؤولي التوظيف ووسائل التقديم.</p></div></div><article class="panel"><h3>إضافة جهة تواصل</h3><div class="fields"><label>اسم الشركة<input id="hrCompany"></label><label>مسؤول HR<input id="hrContact"></label><label>رقم الهاتف<input id="hrPhone" type="tel"></label><label>البريد الإلكتروني<input id="hrEmail" type="email"></label><label>الموقع / المدينة<input id="hrLocation"></label><label>رابط التقديم<input id="hrLink" type="url"></label><label class="wide">ملاحظات<textarea id="hrNotes" rows="2"></textarea></label></div><button class="primary" id="hrAdd">حفظ جهة التواصل</button></article><div id="hrList" class="module-grid"></div><p class="notice">لا نضيف أرقام شركات غير موثقة؛ أدخل بيانات منشورة أو تم التحقق منها.</p></section>
+<section class="page" id="geometry">
+  <div class="page-head"><div><span class="eyebrow">ENGINEERING TOOLS</span><h1>الهندسة العامة وحديد التسليح</h1><p>أدوات هندسية مساندة خارج نطاق الرفع والحصر المساحي للطرق.</p></div></div>
+  <article class="panel" id="rebarPanel">
+    <div class="row between"><div><span class="eyebrow">REINFORCEMENT TAKEOFF PRO</span><h3>حاسبة حصر وزن حديد التسليح</h3><p class="muted">أدخل أقطار وأطوال وأعداد الأسياخ؛ الوزن النظري يحسب بمعادلة القطر² ÷ 162.</p></div><button class="secondary" id="rebarAdd" type="button">＋ إضافة قطر</button></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>القطر (مم)</th><th>طول السيخ (م)</th><th>العدد</th><th>وزن المتر (كجم)</th><th>الوزن الإجمالي (كجم)</th><th></th></tr></thead><tbody id="rebarRows"><tr><td><input type="number" min="1" step="1" value="12" aria-label="قطر السيخ"></td><td><input type="number" min="0.01" step="any" value="12" aria-label="طول السيخ"></td><td><input type="number" min="1" step="1" value="10" aria-label="عدد الأسياخ"></td><td class="rebar-unit">—</td><td class="rebar-total">—</td><td><button type="button" class="danger" data-rebar-del>حذف</button></td></tr></tbody></table></div>
+    <div class="fields"><label>هالك القص والتشكيل (%)<input id="rebarWaste" type="number" min="0" max="100" step="0.1" value="3"></label><label>سعر الكيلو (اختياري)<input id="rebarPrice" type="number" min="0" step="0.01" value="0"></label></div>
+    <div class="row"><button class="primary" id="rebarCalc" type="button">احسب إجمالي الحديد</button><button class="secondary" id="rebarReset" type="button">إعادة ضبط</button></div>
+    <output class="result" id="rebarResult" aria-live="polite">أدخل بيانات الأسياخ ثم اضغط احسب.</output>
+    <p class="notice">الوزن النظري التقريبي = القطر² ÷ 162 كجم/م. الحصر لا يغني عن جدول تفريد الحديد BBS؛ راجع أطوال التثبيت والرباط والخطافات والكانات والتراكبات طبقاً للرسومات والكود المعتمد.</p>
+  </article>
+  <p class="notice">تنبيه: في الأشكال المركبة قسّم الشكل إلى أشكال بسيطة واجمع المساحات أو اطرح الفتحات. نتائج الحصر تعتمد على الأبعاد الفعلية والرسومات المعتمدة؛ الأسطح الجانبية للمجسمات تختلف عن مساحة المسقط الأفقي.</p>
+
+</section>
+<section class="page" id="executive"><div class="page-head"><div><span class="eyebrow">SITE EXECUTIVE STATUS</span><h1>موقف التنفيذي للقطاعات</h1><p>سجل المحطات والعروض والطبقات والمناسيب كل 0.25 م.</p></div></div><article class="panel"><h3>بيانات القطاع</h3><div class="fields"><label>اسم القطاع<input id="exName"></label><label>من Station<input id="exFrom" type="number" step="0.001"></label><label>إلى Station<input id="exTo" type="number" step="0.001"></label><label>عرض القطاع (م)<input id="exWidth" type="number" step="0.01"></label><label>عرض الأسفلت (م)<input id="exAsphalt" type="number" step="0.01"></label><label>عرض الفرمة (م)<input id="exFormation" type="number" step="0.01"></label><label>منسوب البداية<input id="exStartLevel" type="number" step="0.001" value="-5"></label><label>منسوب النهاية<input id="exEndLevel" type="number" step="0.001" value="0"></label><label>سمك سن 1 (م)<input id="exStone1" type="number" step="0.01" value="0.15"></label><label>سمك سن 2 (م)<input id="exStone2" type="number" step="0.01" value="0.15"></label></div><button class="secondary" id="exLevels">إنشاء تفاصيل المناسيب كل 0.25 م</button><div id="exLevelRows" class="level-grid"></div><button class="primary full" id="exSave">حفظ القطاع وحساب الكميات</button><output class="result" id="exResult">—</output></article><article class="panel"><h3>القطاعات المحفوظة</h3><div id="exList" class="simple-list empty"></div></article><p class="notice">حجم السن هنا تقديري = مساحة القطاع × السمك. الحصر النهائي يحتاج القطاعات العرضية والرفع المساحي المعتمد.</p></section>
+
+<section class="page" id="library">
+  <div class="page-head"><div><span class="eyebrow">ENGINEERING KNOWLEDGE</span><h1>المكتبة الهندسية</h1><p>مرجع موسع يضم أكثر من 260 بطاقة فنية للطرق: الخامات والمعدات والاختبارات والتنفيذ والاستلام وضبط الجودة.</p></div></div>
+  <div class="library-tools">
+    <input id="libSearch" class="search" placeholder="ابحث باسم البند أو الاختبار أو المعدة أو العيب أو المستند..." aria-label="البحث في المكتبة الهندسية">
+    <label class="library-filter-label">تصنيف المكتبة
+      <select id="libCategory" class="search" aria-label="تصفية حسب التصنيف">
+        <option value="all">كل التصنيفات</option><option value="earth">الأعمال الترابية</option><option value="pavement">طبقات الرصف والأسفلت</option><option value="concrete">الخرسانة والمنشآت</option><option value="drainage">الصرف والمرافق</option><option value="survey">المساحة والطرق</option><option value="quality">الجودة والاختبارات</option><option value="safety">السلامة وإدارة الموقع</option>
+      </select>
+    </label>
+    <button class="secondary" id="libPrint" type="button">طباعة نتائج المكتبة</button>
+  </div>
+  <p id="libSummary" class="muted" aria-live="polite"></p>\n  <p class="notice">مرجع إرشادي عام. تُحدد طرق الاختبار وتكراراته وحدود القبول ودرجات الحرارة والسماكات طبقاً لمواصفات العقد والكود المعتمد و ITP وتعليمات الاستشاري. لا تُستخدم القيم العامة بديلاً عن مستندات المشروع.</p>
+  <div id="libraryItems" class="library-list"></div>
+  <div class="panel"><h3>أذكار ورسالة اليوم</h3><p id="dailyDhikr">سبحان الله وبحمده، سبحان الله العظيم.</p><small>تذكير اختياري؛ يمكنك تغيير النص من إعدادات التطبيق.</small></div>
+</section>
+
+<section class="page" id="smart">
+  <div class="page-head"><div><span class="eyebrow">SMART SITE PLANNER</span><h1>مركز التخطيط الذكي</h1><p>أدوات عملية لتخطيط إنتاج الرصف والنقل وتقدير الكميات والتكلفة وحفظ خطط الموقع.</p></div></div>
+  <div class="grid two">
+    <article class="panel"><h3>مخطط طبقات الرصف والتكلفة</h3><p class="muted">احسب مساحة وكمية طبقة الرصف مع الهالك والتكلفة التقديرية.</p><div class="fields">
+      <label>اسم الطبقة<input id="spLayer" value="طبقة الأسفلت السطحية"></label><label>الطول (م)<input id="spLen" type="number" min="0" value="1000"></label>
+      <label>العرض (م)<input id="spWid" type="number" min="0" value="7.5"></label><label>السمك (سم)<input id="spThk" type="number" min="0" step="0.1" value="5"></label>
+      <label>الكثافة (طن/م³)<input id="spDen" type="number" min="0" step="0.01" value="2.35"></label><label>الهالك (%)<input id="spWaste" type="number" min="0" step="0.1" value="3"></label>
+      <label>سعر الطن (عملة المشروع)<input id="spRate" type="number" min="0" step="0.01" value="0"></label>
+    </div><button class="primary full" id="spCalc">احسب الكمية والتكلفة</button><output id="spResult" class="result">—</output><button class="secondary full" id="spSave" disabled>حفظ الخطة</button></article>
+    <article class="panel"><h3>مخطط أسطول القلابات</h3><p>يحسب زمن دورة النقل وإنتاجية القلاب والعدد اللازم لتغذية الفرادة أو الكسارة.</p><div class="fields">
+      <label>مسافة النقل اتجاه واحد (كم)<input id="hfDist" type="number" min="0" step="0.1" value="20"></label><label>سرعة القلاب محملاً (كم/س)<input id="hfLoaded" type="number" min="0.1" value="35"></label>
+      <label>سرعة القلاب فارغاً (كم/س)<input id="hfEmpty" type="number" min="0.1" value="45"></label><label>زمن التحميل (دقيقة)<input id="hfLoad" type="number" min="0" value="6"></label>
+      <label>زمن التفريغ (دقيقة)<input id="hfDump" type="number" min="0" value="3"></label><label>انتظار ومناورة (دقيقة)<input id="hfWait" type="number" min="0" value="5"></label>
+      <label>حمولة القلاب (طن)<input id="hfCap" type="number" min="0.1" value="25"></label><label>كفاءة التشغيل (%)<input id="hfEff" type="number" min="1" max="100" value="85"></label>
+      <label>معدل طلب الموقع (طن/ساعة)<input id="hfTarget" type="number" min="0" value="100"></label>
+    </div><button class="primary full" id="hfCalc">احسب الأسطول المطلوب</button><output id="hfResult" class="result">—</output></article>
+  </div>
+  <div class="grid two">
+    <article class="panel"><h3>مخطط مدة التنفيذ</h3><p>قدّر عدد أيام التنفيذ من الكمية والإنتاجية اليومية وساعات الوردية.</p><div class="fields">
+      <label>إجمالي الكمية (طن أو م³)<input id="dpQty" type="number" min="0" value="5000"></label><label>الإنتاجية في الساعة<input id="dpRate" type="number" min="0" value="120"></label>
+      <label>ساعات الوردية يومياً<input id="dpHours" type="number" min="0" value="8"></label><label>كفاءة الموقع (%)<input id="dpEff" type="number" min="1" max="100" value="80"></label>
+      <label>أيام العمل أسبوعياً<input id="dpDays" type="number" min="1" max="7" value="6"></label>
+    </div><button class="primary full" id="dpCalc">احسب مدة التنفيذ</button><output id="dpResult" class="result">—</output></article>
+    <article class="panel"><h3>خططي المحفوظة</h3><p>احفظ نتائج التخطيط على الجهاز وارجع إليها لاحقاً. تدخل ضمن النسخة الاحتياطية والمزامنة السحابية.</p><div id="smartPlanList" class="simple-list empty">لا توجد خطط محفوظة.</div><button class="secondary" id="printSmart">طباعة الخطط / PDF</button></article>
+  </div>
+  <p class="notice">تنبيه: النتائج تقديرية وليست قيماً تصميمية أو تعاقدية. أدخل السرعات والأزمنة والإنتاجيات المقاسة فعلياً، وراجع قيود الطرق والحمولات والمواصفات وخطة المرور قبل اعتماد عدد المعدات أو البرنامج الزمني.</p>
+</section>
+
+<section class="page" id="ai">
+  <div class="page-head"><div><span class="eyebrow">AI ROAD ENGINEERING ASSISTANT</span><h1>المساعد الهندسي بالذكاء الاصطناعي</h1><p>اسأل عن تنفيذ الطرق والخامات والمعدات والاختبارات والحسابات والمواصفات.</p></div></div>
+  <article class="panel">
+    <div class="ai-notice"><b>مساعد هندسي للمراجعة والتعلّم</b><p>يقدم شرحاً ومقترحات أولية. لا يعتمد التصميم أو نتائج الاختبارات أو قرارات الاستلام؛ راجع مواصفات العقد والكود والمهندس المسؤول.</p></div>
+    <div id="aiChat" class="ai-chat" aria-live="polite"><div class="ai-message assistant"><b>المساعد الهندسي</b><p>أهلاً بك. اكتب سؤالك، مثلاً: اشرح اختبار بروكتور المعدل وخطواته، أو ما خطوات تنفيذ طبقة الأساس؟</p></div></div>
+    <label class="ai-prompt-label" for="aiPrompt">اكتب سؤالك الهندسي</label>
+    <textarea id="aiPrompt" rows="4" maxlength="4000" placeholder="اكتب سؤالك بالتفصيل..."></textarea>
+    <div class="actions"><button class="primary" id="aiSend">إرسال السؤال</button><button class="secondary" id="aiClear">مسح المحادثة</button></div>
+    <p id="aiStatus" class="muted" role="status">يلزم الاتصال بالإنترنت وتسجيل الدخول بالبريد من قسم الإعدادات، مع نشر خدمة الذكاء الاصطناعي على Supabase.</p>
+  </article>
+  <article class="panel"><h3>أمثلة للأسئلة</h3><div class="ai-examples">
+    <button class="secondary" data-ai-example="اشرح اختبار CBR: الهدف، أخذ العينة، الأجهزة، خطوات التنفيذ، الحسابات، التقرير وأسباب عدم قبول النتيجة.">شرح اختبار CBR</button>
+    <button class="secondary" data-ai-example="اكتب خطوات تنفيذ واستلام طبقة Subbase من تجهيز السطح حتى الاختبارات والتوثيق.">تنفيذ طبقة Subbase</button>
+    <button class="secondary" data-ai-example="قارن بين الجريدر والفرادة والمدحلة، واستخدام كل معدة وأهم نقاط فحصها بالموقع.">مقارنة معدات الطرق</button>
+  </div></article>
+</section>
+
+<section class="page" id="settings">
+  <div class="page-head"><div><span class="eyebrow">SETTINGS & ADS</span><h1>الإعدادات والنسخ الاحتياطي</h1><p>تحكم في بياناتك وإعدادات مساحة الإعلانات.</p></div></div>
+  <article class="panel cloud-panel">
+    <div class="row between"><div><span class="eyebrow">CLOUD SYNC</span><h3>الاتصال السحابي والمزامنة</h3></div><span id="cloudStatus" class="cloud-status">غير مُعدّ</span></div>
+    <p>سجّل الدخول بالبريد الإلكتروني لمزامنة بياناتك بين أجهزتك. المزامنة حالياً يدوية بزر الرفع أو الاستعادة لتجنب الكتابة فوق بيانات أحدث؛ ويظل الحفظ المحلي متاحاً دون إنترنت.</p>
+    <div id="cloudAdvanced">
+      <div class="fields">
+        <label>رابط مشروع Supabase<input id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="url"></label>
+        <label>مفتاح Supabase Publishable / anon<input id="supabaseKey" type="password" placeholder="sb_publishable_... أو anon key" autocomplete="off"></label>
+      </div>
+      <div class="actions"><button class="secondary" id="saveCloudConfig">حفظ إعدادات الاتصال</button></div>
+      <small>مهم: يلزم إنشاء جدول المزامنة وتفعيل سياسات الأمان باستخدام ملف SUPABASE_SETUP.sql المرفق. لا تستخدم Service Role Key هنا؛ استخدم Publishable أو anon فقط.</small>
+    </div>
+    <div class="fields">
+      <label class="wide">البريد الإلكتروني لتسجيل الدخول<input id="cloudEmail" type="email" placeholder="name@example.com" autocomplete="email"></label>
+      <label class="wide">كود تسجيل الدخول<input id="cloudCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label>
+    </div>
+    <div class="actions"><button class="primary" id="cloudLogin">إرسال كود الدخول</button><button class="secondary" id="cloudVerify">تأكيد الكود</button><button class="secondary" id="cloudLogout">تسجيل الخروج</button></div>
+    <div class="actions"><button class="primary" id="cloudPush">رفع بيانات هذا الجهاز للسحابة</button><button class="secondary" id="cloudPull">استعادة البيانات من السحابة</button></div>
+    <div class="actions"><button class="danger" id="deleteCloudAccount">حذف الحساب والبيانات السحابية نهائياً</button></div>
+    <p id="cloudMessage" class="notice" aria-live="polite">أدخل بريدك الإلكتروني لإرسال كود تسجيل الدخول.</p><small class="muted">المزامنة التلقائية: تُرفع التعديلات بعد حفظها عند تسجيل الدخول وتوفر الإنترنت. على الجهاز الجديد استخدم «استعادة البيانات من السحابة» بعد التأكد من الحساب.</small>
+  </article>
+  <div class="grid two">
+    <article class="panel"><h3>البيانات والنسخ الاحتياطي</h3><p>يتم حفظ البيانات محلياً في متصفح هذا الجهاز.</p><div class="actions"><button class="primary" id="exportData">تصدير نسخة احتياطية JSON</button><label class="file-button">استيراد نسخة احتياطية<input type="file" id="importData" accept="application/json"></label></div><button class="danger" id="clearData">حذف كل البيانات المحلية</button></article>
+    <article class="panel" id="adsPanel" hidden><h3>الخصوصية والإعلانات</h3><p>يعرض التطبيق إعلانات Google AdMob. يمكنك مراجعة أو تغيير اختيارات الموافقة في أي وقت.</p><div class="admob-status" id="admobStatus" role="status" aria-live="polite" hidden></div><div class="actions"><button class="secondary" id="admobPrivacy">خيارات خصوصية الإعلانات</button><button class="secondary" id="admobReward">مشاهدة إعلان اختياري لدعم التطبيق</button></div></article>
+  </div>
+  <div class="panel"><h3>عن التطبيق</h3><p>ROAD CALCULATOR PRO · الإصدار 39.0.0</p><p><b>Developer: Eng Mostafa Dief</b></p><p><a href="privacy-policy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p><p id="supportRow" hidden>الدعم الفني: <a id="supportMail" href="#"></a></p><p>تطبيق مساعد للحسابات الأولية وإدارة بيانات الموقع. لا يمثل بديلاً عن اللوحات المعتمدة أو المواصفات أو مراجعة المهندس المختص.</p></div>
+</section>
+
+<section class="page" id="fieldpro">
+ <div class="page-head"><div><span class="eyebrow">FIELD ENGINEER WORKSPACE</span><h1>مركز مهندس الموقع PRO</h1><p>حساب كميات القطاعات، متابعة التنفيذ، وتصدير سجلات المشروع.</p></div></div>
+ <div class="grid two">
+  <article class="panel"><h3>حاسبة الحفر والردم بطريقة متوسط مساحتي النهايتين</h3><p class="muted">الحجم = (مساحة القطاع الأول + مساحة القطاع الثاني) ÷ 2 × المسافة.</p>
+   <div class="fields"><label>مساحة القطاع الأول (م²)<input id="fpA1" type="number" min="0" step="any" value="10"></label><label>مساحة القطاع الثاني (م²)<input id="fpA2" type="number" min="0" step="any" value="14"></label><label>المسافة بين القطاعين (م)<input id="fpDist" type="number" min="0" step="any" value="20"></label><label>نوع الكمية<select id="fpKind"><option>حفر</option><option>ردم</option></select></label><label>المحطة الأولى<input id="fpSta1" placeholder="مثال: 0+000"></label><label>المحطة الثانية<input id="fpSta2" placeholder="مثال: 0+020"></label></div>
+   <button class="primary" id="fpCalc">احسب الحجم</button><output class="result" id="fpResult" aria-live="polite">أدخل مساحتي القطاع والمسافة.</output>
+  </article>
+  <article class="panel"><h3>سجل متابعة تنفيذ بند</h3><div class="fields"><label>المشروع / القطاع<input id="fpProject" placeholder="اسم المشروع أو القطاع"></label><label>البند<input id="fpItem" placeholder="مثال: طبقة أساس"></label><label>التاريخ<input id="fpDate" type="date"></label><label>الوحدة<input id="fpUnit" value="م³"></label><label>الكمية التعاقدية<input id="fpContract" type="number" min="0" step="any"></label><label>الكمية المنفذة<input id="fpDone" type="number" min="0" step="any"></label><label>ملاحظات<textarea id="fpNotes" rows="2"></textarea></label></div><button class="primary" id="fpSave">حفظ سجل التنفيذ</button><output id="fpProgress" class="result">نسبة الإنجاز ستظهر هنا.</output></article>
+ </div>
+ <article class="panel"><div class="row between"><h3>سجل التنفيذ المحفوظ</h3><div class="actions"><button class="secondary" id="fpCsv">تصدير CSV</button><button class="secondary" id="fpPrint">طباعة التقرير / PDF</button></div></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المشروع</th><th>البند</th><th>الكمية التعاقدية</th><th>المنفذة</th><th>المتبقية</th><th>الإنجاز</th><th>ملاحظات</th><th></th></tr></thead><tbody id="fpRows"><tr><td colspan="9">لا توجد سجلات بعد.</td></tr></tbody></table></div></article>
+ <article class="panel"><h3>قائمة مراجعة قبل اعتماد الحصر</h3><div class="grid two"><label><input type="checkbox"> مراجعة آخر إصدار من اللوحات المعتمدة</label><label><input type="checkbox"> التأكد من المحطات والمسافات</label><label><input type="checkbox"> توحيد الوحدات وعدم خلط م³ بالطن</label><label><input type="checkbox"> مراجعة معاملات الانتفاش والانكماش</label><label><input type="checkbox"> خصم الفتحات والتقاطعات حسب العقد</label><label><input type="checkbox"> مطابقة الكميات مع الرفع المساحي</label></div><p class="notice">الحاسبة تستخدم طريقة متوسط مساحتي النهايتين، وهي تقدير هندسي بين قطاعين. عند تغير شكل القطاع بشدة أو وجود تضاريس معقدة، استخدم قطاعات وسيطة أو طريقة المنشور حسب مواصفات المشروع. راجع المواصفات والكود والعقد قبل اعتماد أي كمية.</p></article>
+</section>
+
+<footer>© 2026 ROAD CALCULATOR PRO · v39.0.0 · Android + iPhone + PWA<br><strong class="footer-credit">Created &amp; Developed by Eng Mostafa Dief</strong></footer>
+<article class="panel" id="quickTakeoff" style="margin:16px 0;border:2px solid var(--accent,#2878c8)">
+  <div class="page-head"><div><span class="eyebrow">EASY TAKEOFF · L × W × T</span><h2>حصر سريع وبسيط — الطول × العرض × السمك</h2><p>اختار البند، اكتب 3 أبعاد فقط، واضغط احسب. السمك بالسنتيمتر ويتحول تلقائياً إلى متر.</p></div></div>
+  <div class="fields">
+    <label>نوع البند<select id="qtType"><option value="بردورة">بردورة</option><option value="إنترلوك">إنترلوك / بلاط</option><option value="أسفلت">أسفلت</option><option value="طبقة رصف">طبقة رصف (Subbase / Base)</option><option value="سن">سن / ركام</option><option value="تربة">تربة / إحلال</option></select></label>
+    <label>الطول (م)<input id="qtLength" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 1000"></label>
+    <label>العرض (م)<input id="qtWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 7.5"></label>
+    <label>السمك (سم)<input id="qtThickness" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 20"></label>
+    <label>الهالك / الزيادة (%) — اختياري<input id="qtWaste" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+    <label>الكثافة (طن/م³) — اختياري<input id="qtDensity" type="number" min="0" step="any" placeholder="مثال: 2.35" inputmode="decimal"></label>
+  </div>
+  <div class="actions"><button class="primary" type="button" id="qtCalculate">احسب الكمية</button><button class="secondary" type="button" id="qtClear">مسح الخانات</button></div>
+  <output id="qtResult" class="result" aria-live="polite">النتيجة هتظهر هنا: المساحة بالمتر المربع والحجم بالمتر المكعب، والوزن بالطن لو أدخلت الكثافة.</output>
+  <p class="notice">المعادلة: المساحة = الطول × العرض. الحجم = الطول × العرض × (السمك ÷ 100). الوزن بالطن = الحجم × الكثافة. للبردورة، الناتج حجم خرسانة/مادة البردورة حسب الأبعاد المدخلة، وليس عدد القطع. راجع أبعاد القطاع الفعلية ومواصفات العقد.</p>
+</article>
+<script>
+(()=>{const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:3}).format(n);
+$('qtCalculate')?.addEventListener('click',()=>{const type=$('qtType').value,L=Number($('qtLength').value),W=Number($('qtWidth').value),T=Number($('qtThickness').value),w=Number($('qtWaste').value||0),d=$('qtDensity').value.trim()===''?null:Number($('qtDensity').value);
+if(![L,W,T,w].every(Number.isFinite)||L<=0||W<=0||T<=0||w<0|| (d!==null&&(!Number.isFinite(d)||d<=0))){$('qtResult').textContent='من فضلك أدخل طولاً وعرضاً وسمكاً أكبر من صفر، وتأكد من الهالك والكثافة.';return}
+const area=L*W,volume=area*T/100,withWaste=volume*(1+w/100);let msg=`البند: ${type}\nالمساحة: ${fmt(area)} م²\nالحجم الصافي: ${fmt(volume)} م³\nالحجم بعد الهالك/الزيادة: ${fmt(withWaste)} م³`;if(d!==null)msg+=`\nالوزن الصافي: ${fmt(volume*d)} طن\nالوزن بعد الهالك: ${fmt(withWaste*d)} طن`;if(type==='إنترلوك')msg+='\nملحوظة: كمية التوريد غالباً تُطلب بالمتر المربع؛ راجع نمط الرص والهالك.';if(type==='بردورة')msg+='\nملحوظة: هذا حجم القطاع. عدد البردورات يحتاج طول القطعة الواحدة.';$('qtResult').textContent=msg;});
+$('qtClear')?.addEventListener('click',()=>{['qtLength','qtWidth','qtThickness','qtDensity'].forEach(id=>$(id).value='');$('qtWaste').value='0';$('qtResult').textContent='النتيجة هتظهر هنا.'});})();
+</script>
+</main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app-config.js"></script>
+<script src="supabase.bundle.js"></script>
+<script src="supabase-loader.js"></script>
+<script src="admob.bundle.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="modules.js"></script>
+<script src="azkar.js"></script>
+<script src="fieldpro.js"></script>
+</body></html>
